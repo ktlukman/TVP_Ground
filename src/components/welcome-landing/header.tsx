@@ -6,11 +6,20 @@ import { Colors, Layout, Radius, Typography } from '@/constants/theme';
 type HeaderProps = {
   isSm: boolean;
   topInset: number;
+  isAuthenticated: boolean;
   onLoginPress: () => void;
+  onLogoutPress: () => void;
   onBookSlotPress: () => void;
 };
 
-export function Header({ isSm, topInset, onLoginPress, onBookSlotPress }: HeaderProps) {
+export function Header({
+  isSm,
+  topInset,
+  isAuthenticated,
+  onLoginPress,
+  onLogoutPress,
+  onBookSlotPress,
+}: HeaderProps) {
   return (
     <View style={[styles.shell, { paddingTop: topInset }]}>
       <View
@@ -33,9 +42,9 @@ export function Header({ isSm, topInset, onLoginPress, onBookSlotPress }: Header
         <View style={styles.actions}>
           <Pressable
             accessibilityRole="button"
-            onPress={onLoginPress}
+            onPress={isAuthenticated ? onLogoutPress : onLoginPress}
             style={({ pressed }) => [styles.loginButton, pressed && styles.loginButtonPressed]}>
-            <Text style={styles.loginLabel}>Login</Text>
+            <Text style={styles.loginLabel}>{isAuthenticated ? 'Logout' : 'Login'}</Text>
           </Pressable>
 
           {isSm ? (

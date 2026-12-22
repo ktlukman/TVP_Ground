@@ -9,15 +9,19 @@ const heroImage = require('@/assets/images/hero_ground.jpg');
 type HeroSectionProps = {
   isSm: boolean;
   isLg: boolean;
+  isAuthenticated: boolean;
   onBookSlotPress: () => void;
   onLoginPress: () => void;
+  onLogoutPress: () => void;
 };
 
 export function HeroSection({
   isSm,
   isLg,
+  isAuthenticated,
   onBookSlotPress,
   onLoginPress,
+  onLogoutPress,
 }: HeroSectionProps) {
   return (
     <View style={styles.section}>
@@ -66,15 +70,19 @@ export function HeroSection({
 
             <Pressable
               accessibilityRole="button"
-              onPress={onLoginPress}
+              onPress={isAuthenticated ? onLogoutPress : onLoginPress}
               style={({ pressed }) => [
                 styles.button,
                 styles.secondaryButton,
                 pressed && styles.secondaryButtonPressed,
               ]}>
-              <AppIcon name="login" size={20} color={Colors.onPrimaryContainer} />
+              <AppIcon
+                name={isAuthenticated ? 'logout' : 'login'}
+                size={20}
+                color={Colors.onPrimaryContainer}
+              />
               <Text style={[styles.buttonLabel, { color: Colors.onPrimaryContainer }]}>
-                Login
+                {isAuthenticated ? 'Logout' : 'Login'}
               </Text>
             </Pressable>
           </View>

@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,13 +9,25 @@ import { Header } from '@/components/welcome-landing/header';
 import { HeroSection } from '@/components/welcome-landing/hero-section';
 import { Colors } from '@/constants/theme';
 import { useBreakpoints } from '@/hooks/use-breakpoints';
+import { useAuth } from '@/providers/auth-provider';
 
 export default function WelcomeLandingScreen() {
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { isSm, isMd, isLg } = useBreakpoints();
+  const { session, signOut } = useAuth();
+  const isAuthenticated = Boolean(session);
 
   const showComingSoon = (title: string) => {
     Alert.alert(title, 'This flow will be added in a future update.');
+  };
+
+  const handleLoginPress = () => {
+    router.push('/login');
+  };
+
+  const handleLogoutPress = () => {
+    void signOut();
   };
 
   return (
@@ -22,7 +35,9 @@ export default function WelcomeLandingScreen() {
       <Header
         isSm={isSm}
         topInset={insets.top}
-        onLoginPress={() => showComingSoon('Login')}
+        isAuthenticated={isAuthenticated}
+        onLoginPress={handleLoginPress}
+        onLogoutPress={handleLogoutPress}
         onBookSlotPress={() => showComingSoon('Book a Slot')}
       />
 
@@ -33,8 +48,10 @@ export default function WelcomeLandingScreen() {
         <HeroSection
           isSm={isSm}
           isLg={isLg}
+          isAuthenticated={isAuthenticated}
           onBookSlotPress={() => showComingSoon('Book a Slot')}
-          onLoginPress={() => showComingSoon('Login')}
+          onLoginPress={handleLoginPress}
+          onLogoutPress={handleLogoutPress}
         />
         <AvailabilitySection
           isSm={isSm}

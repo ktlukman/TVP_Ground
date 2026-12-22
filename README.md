@@ -6,7 +6,9 @@ Built with Expo (SDK 58), Expo Router, and React Native.
 
 ## Screens
 
-- **Welcome / Landing** (`src/app/index.tsx`) — hero, today's ground availability, facility highlights, and contact details.
+- **Welcome / Landing** (`src/app/index.tsx`) — hero, live today's ground availability loaded from Supabase, facility highlights, and contact details.
+- **User Login** (`src/app/login.tsx`) — Supabase sign-in with mobile number or email, remember me, forgot-password notice, and link to registration.
+- **User Registration** (`src/app/register.tsx`) — creates a Supabase auth user and profile with name, mobile, optional email, password confirmation, and terms acceptance.
 
 ## Get started
 
@@ -17,16 +19,36 @@ npx expo start
 
 Open the app on Android, iOS, or the web from the Expo CLI. Requires Node.js 22.13+.
 
+The Supabase project URL and publishable key are configured in `.env` (see `.env.example`). Only the publishable key belongs in the app; never put a secret or service-role key in `EXPO_PUBLIC_` variables.
+
+## Authentication & database
+
+- **Supabase project**: `yvbzyhhssksjywdmnpdo` (`ap-south-1`)
+- **`public.profiles`** — one row per auth user (`id`, `full_name`, `mobile`, optional `email`, terms timestamp). Row Level Security lets signed-in users read and update only their own profile.
+- **Trigger `on_auth_user_created`** — copies new auth users (metadata: `full_name`, `mobile`, `email`) into `public.profiles`.
+- **Edge Function `auth`** (`supabase/functions/auth/index.ts`) — handles registration (admin user creation with confirmed synthetic mobile email) and login (resolving mobile or contact email, then issuing a Supabase session). Mobile numbers are normalized to `+91XXXXXXXXXX`; mobile-only accounts use `<10-digit-mobile>@mobile.tvpg.app` internally so no SMS provider is required.
+- **`public.ground_availability`** — per-date, per-hour overrides (`slot_date`, `start_hour` 6–23, `status`: `available`, `booked`, `maintenance`, or `unavailable`). Missing rows for future hours default to available. Row Level Security allows public read-only access; writes require the service role. The migration includes a few clearly labelled sample rows for today/tomorrow.
+- **RPC `get_today_ground_availability()`** — returns all 18 hourly slots for today in IST, marks already-started hours as `past`, and joins the override table for configured statuses.
+- **Landing availability UI** — `src/hooks/use-today-availability.ts` and `src/lib/ground-availability.ts` fetch the RPC and compute the summary pills and Morning/Afternoon/Evening (6 AM–12 AM) slot summaries. While loading it shows a spinner; on failure it shows a retry button.
+- **Client** — `src/lib/supabase.ts` (session storage, including Remember Me), `src/lib/auth.ts` (register/login/profile helpers), and `src/providers/auth-provider.tsx` (session context). The landing header and hero switch to **Logout** while signed in.
+- Database migrations are recorded in `supabase/migrations/`.
+
 ## Project structure
 
 ```text
 src/
   app/                 Expo Router screens and root layout
   components/
+    auth/              Login and registration form components
     ui/                Shared primitives (icons, status pills)
     welcome-landing/   Welcome / Landing screen sections
   constants/theme.ts   Design tokens (colors, typography, spacing, layout)
-  hooks/               Shared hooks
+  hooks/               Shared hooks (breakpoints, today's availability)
+  lib/                 Supabase client, auth actions, availability helpers
+  providers/           Auth session context provider
+supabase/
+  functions/auth/      Registration/login Edge Function
+  migrations/          Database schema migrations
 assets/
   images/              App icons, splash assets, and the hero photo
 ```

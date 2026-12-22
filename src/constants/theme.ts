@@ -25,6 +25,8 @@ export const Colors = {
   outlineVariant: '#CBD5C9',
   error: '#BA1A1A',
   onError: '#FFFFFF',
+  errorContainer: '#FEE2E2',
+  onErrorContainer: '#7F1D1D',
   slotAvailable: '#15803D',
   slotAvailableBg: '#DCFCE7',
   onSlotAvailableBg: '#052E16',
@@ -58,6 +60,8 @@ export const Radius = {
 
 export const Layout = {
   maxWidth: 1152,
+  authHeaderMaxWidth: 768,
+  authCardMaxWidth: 448,
   breakpointSm: 640,
   breakpointMd: 768,
   breakpointLg: 1024,
@@ -77,6 +81,11 @@ export const Typography = {
     fontSize: 28,
     lineHeight: 36,
     letterSpacing: -0.25,
+  },
+  headlineMd: {
+    fontFamily: Fonts.headline,
+    fontSize: 24,
+    lineHeight: 32,
   },
   headlineSm: {
     fontFamily: Fonts.headline,
