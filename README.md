@@ -11,7 +11,8 @@ Built with Expo (SDK 58), Expo Router, and React Native.
 - **User Registration** (`src/app/register.tsx`) — creates a Supabase auth user and profile with name, mobile, optional email, password confirmation, and terms acceptance.
 - **User Dashboard** (`src/app/dashboard.tsx`) — authenticated dashboard with live today's availability, active booking count and next match, upcoming booking cards (details within 12 hours, online cancellation before the 12-hour cutoff), and previous completed/cancelled bookings. Responsive sidebar on desktop and top bar, drawer, and bottom navigation on mobile.
 - **Select Date & Slots** (`src/app/select-date-slots.tsx`) — authenticated 7-day date strip and all 18 one-hour slots (6:00 AM–12:00 AM) with live availability states (available, booked, maintenance/unavailable, past), slot legend, auto-selected first available slot, selected-slot summary bar, and Continue to Booking action. Responsive 2/3/4-column slot grid.
-- **Booking Confirmation** (`src/app/booking-confirmation.tsx`) — focused review-and-confirm flow for the selected slot: booking details, 12-hour cancellation notice, Confirm Booking action backed by the `create_ground_booking` RPC, and a success state with the booking reference number and links back to the dashboard.
+- **Booking Confirmation** (`src/app/booking-confirmation.tsx`) — focused review-and-confirm flow for the selected slot: booking details, 12-hour cancellation notice, Confirm Booking action backed by the `create_ground_booking` RPC, and a success state with the booking reference number and links to My Bookings and back to the dashboard.
+- **My Bookings** (`src/app/my-bookings.tsx`) — authenticated list of the user's reservations with status filter pills and counts (All, Upcoming, Completed, Cancelled), responsive 1/2-column booking cards, 12-hour cancellation window states, cancel confirmation dialog, loading/error/empty states, and Book a Slot shortcuts.
 
 ## Get started
 
@@ -34,7 +35,7 @@ The Supabase project URL and publishable key are configured in `.env` (see `.env
 - **RPC `get_today_ground_availability()` / `get_ground_availability_for_date(p_slot_date)`** — return all 18 hourly slots for a date in IST, mark already-started hours as `past`, join `ground_availability` overrides, and block hours reserved by active `bookings`. The date RPC powers the slot picker; today's RPC delegates to it so the landing page and dashboard stay consistent.
 - **Landing availability UI** — `src/hooks/use-today-availability.ts` and `src/lib/ground-availability.ts` fetch the RPC and compute the summary pills and Morning/Afternoon/Evening (6 AM–12 AM) slot summaries. While loading it shows a spinner; on failure it shows a retry button.
 - **`public.bookings`** — bookings owned by authenticated users (`booking_code`, `slot_date`, `start_hour` 6–23, `duration_hours`, `status`: `upcoming`, `completed`, or `cancelled`, timestamps). Row Level Security lets signed-in users read only their own bookings and cancel their own upcoming bookings up to 12 hours before the slot start. The migration seeds sample bookings for the demo dashboard account (`dashboard.e2e@tvpg.app`) and should be removed once real booking creation is live.
-- **Dashboard bookings UI** — `src/hooks/use-user-bookings.ts` and `src/lib/bookings.ts` load and group the signed-in user's bookings, format slot times/dates and the next-match hint, and submit cancellations. Upcoming cards show **Details** inside the 12-hour window and **Cancel Booking** before it, with a confirmation dialog.
+- **Dashboard & My Bookings UI** — `src/hooks/use-user-bookings.ts` and `src/lib/bookings.ts` load and group the signed-in user's bookings, format slot times/dates and the next-match hint, and submit cancellations. Dashboard previews show **Details** inside the 12-hour window and **Cancel Booking** before it. My Bookings lists all reservations with status filters, disables online cancellation inside the 12-hour window, and confirms cancellations through the shared dialog before refreshing.
 - **Slot picker UI** — `src/hooks/use-day-availability.ts`, `src/components/booking/select-date-slots-content.tsx`, and `src/components/booking/booking-summary-bar.tsx` implement the date strip, slot legend, responsive slot grid, loading/error/empty states, and sticky selected-slot bar.
 - **RPC `create_ground_booking(p_slot_date, p_start_hour)`** — atomically validates that the selected 1-hour slot is still available (not past, overridden, or already booked) and creates an `upcoming` booking for the signed-in user with the next `TGP-YYYY-NNNN` reference code. Booking confirmation UI (`src/components/booking/booking-confirmation-content.tsx`) handles review, submission, inline errors, and the success state.
 - **Client** — `src/lib/supabase.ts` (session storage, including Remember Me), `src/lib/auth.ts` (register/login/profile helpers), and `src/providers/auth-provider.tsx` (session context). The landing header and hero switch to **Logout** while signed in.
@@ -47,7 +48,7 @@ src/
   app/                 Expo Router screens and root layout
   components/
     auth/              Login and registration form components
-    booking/           Date/slot picker, summary bar, and confirmation content
+    booking/           Date/slot picker, summary bar, confirmation, and My Bookings content
     dashboard/         Dashboard shell, content, and cancel booking dialog
     ui/                Shared primitives (icons, status pills)
     welcome-landing/   Welcome / Landing screen sections

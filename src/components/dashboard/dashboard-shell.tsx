@@ -31,11 +31,20 @@ const BOTTOM_NAV_ITEMS: readonly NavItem[] = [
   { section: 'profile', label: 'Profile', icon: 'person' },
 ];
 
+type HeaderAction = {
+  label: string;
+  icon: IconName;
+  accessibilityLabel?: string;
+  onPress: () => void;
+};
+
 type DashboardShellProps = {
   children: ReactNode;
   profile: UserProfile | null;
   activeSection?: DashboardSection;
   title?: string;
+  headerIcon?: IconName;
+  headerAction?: HeaderAction;
   onBackPress?: () => void;
   headerBadge?: string;
   bottomBar?: ReactNode;
@@ -49,6 +58,8 @@ export function DashboardShell({
   profile,
   activeSection = 'dashboard',
   title = 'Dashboard',
+  headerIcon,
+  headerAction,
   onBackPress,
   headerBadge,
   bottomBar,
@@ -197,7 +208,7 @@ export function DashboardShell({
           ) : (
             <View style={styles.mobileTitleRow}>
               <View style={styles.mobileLogo}>
-                <AppIcon name="stadium" size={18} color={Colors.onPrimary} />
+                <AppIcon name={headerIcon ?? 'stadium'} size={18} color={Colors.onPrimary} />
               </View>
               <Text style={styles.mobileTitle} numberOfLines={1}>
                 {title}
@@ -205,7 +216,19 @@ export function DashboardShell({
             </View>
           )}
 
-          {onBackPress ? (
+          {headerAction ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={headerAction.accessibilityLabel ?? headerAction.label}
+              onPress={headerAction.onPress}
+              style={({ pressed }) => [
+                styles.headerActionButton,
+                pressed && styles.headerActionButtonPressed,
+              ]}>
+              <AppIcon name={headerAction.icon} size={18} color={Colors.onPrimary} />
+              <Text style={styles.headerActionLabel}>{headerAction.label}</Text>
+            </Pressable>
+          ) : onBackPress ? (
             headerBadge ? (
               <View style={styles.headerBadge}>
                 <Text style={styles.headerBadgeLabel}>{headerBadge}</Text>
@@ -537,6 +560,25 @@ const styles = StyleSheet.create({
     ...Typography.titleMd,
     color: Colors.onSurface,
     flexShrink: 1,
+  },
+  headerActionButton: {
+    minHeight: 40,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: Radius.full,
+    backgroundColor: Colors.primary,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    flexShrink: 0,
+  },
+  headerActionButtonPressed: {
+    backgroundColor: Colors.secondary,
+  },
+  headerActionLabel: {
+    ...Typography.labelMd,
+    color: Colors.onPrimary,
   },
   headerBadge: {
     paddingHorizontal: 12,

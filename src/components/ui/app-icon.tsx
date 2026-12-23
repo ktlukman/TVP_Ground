@@ -9,6 +9,7 @@ const ICONS = {
     android: 'account_balance',
     web: 'account_balance',
   },
+  add: { ios: 'plus', android: 'add', web: 'add' },
   arrowBack: { ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' },
   arrowForward: { ios: 'arrow.right', android: 'arrow_forward', web: 'arrow_forward' },
   block: { ios: 'nosign', android: 'block', web: 'block' },

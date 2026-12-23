@@ -20,8 +20,10 @@ import {
 } from '@/lib/ground-availability';
 import { useAuth } from '@/providers/auth-provider';
 
-const SECTION_TITLES: Record<Exclude<DashboardSection, 'dashboard' | 'book'>, string> = {
-  bookings: 'My Bookings',
+const SECTION_TITLES: Record<
+  Exclude<DashboardSection, 'dashboard' | 'book' | 'bookings'>,
+  string
+> = {
   history: 'Booking History',
   profile: 'Profile',
 };
@@ -79,6 +81,11 @@ function AuthenticatedDashboard() {
 
     if (section === 'book') {
       router.push('/select-date-slots');
+      return;
+    }
+
+    if (section === 'bookings') {
+      router.push('/my-bookings');
       return;
     }
 
@@ -147,7 +154,7 @@ function AuthenticatedDashboard() {
           upcomingBookings={bookingsData?.upcoming ?? []}
           previousBookings={bookingsData?.previous ?? []}
           onBookSlotPress={() => router.push('/select-date-slots')}
-          onViewBookingsPress={() => showComingSoon('My Bookings')}
+          onViewBookingsPress={() => router.push('/my-bookings')}
           onRetryAvailability={retryAvailability}
           onRetryBookings={retryBookings}
           onBookingDetailsPress={() => showComingSoon('Booking Details')}

@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { BookingConfirmationContent } from '@/components/booking/booking-confirmation-content';
 import { Colors } from '@/constants/theme';
@@ -126,7 +126,7 @@ function AuthenticatedBookingConfirmation({
   };
 
   const handleViewBookingsPress = () => {
-    Alert.alert('My Bookings', 'This flow will be added in a future update.');
+    router.replace('/my-bookings');
   };
 
   const handleDashboardPress = () => {

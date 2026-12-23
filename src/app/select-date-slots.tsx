@@ -14,8 +14,10 @@ import { useDayAvailability } from '@/hooks/use-day-availability';
 import { getTodayIstDate } from '@/lib/ground-availability';
 import { useAuth } from '@/providers/auth-provider';
 
-const SECTION_TITLES: Record<Exclude<DashboardSection, 'dashboard' | 'book'>, string> = {
-  bookings: 'My Bookings',
+const SECTION_TITLES: Record<
+  Exclude<DashboardSection, 'dashboard' | 'book' | 'bookings'>,
+  string
+> = {
   history: 'Booking History',
   profile: 'Profile',
 };
@@ -84,6 +86,11 @@ function AuthenticatedSelectDateSlots() {
 
     if (section === 'dashboard') {
       router.replace('/dashboard');
+      return;
+    }
+
+    if (section === 'bookings') {
+      router.push('/my-bookings');
       return;
     }
 
