@@ -100,11 +100,14 @@ export default function RegisterScreen() {
       return;
     }
 
+    if (result.session) {
+      router.replace('/dashboard');
+      return;
+    }
+
     setNotice({
       tone: 'info',
-      message: result.session
-        ? 'Registration successful! Welcome to Thiruvegappura Ground Booking.'
-        : 'Registration successful! You can now log in with your mobile number.',
+      message: 'Registration successful! You can now log in with your mobile number.',
     });
   };
 

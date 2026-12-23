@@ -114,6 +114,14 @@ export function countDayAvailability(slots: SlotAvailability[]): DayAvailability
   return counts;
 }
 
+// India Standard Time has no daylight saving, so a fixed +05:30 offset is
+// sufficient for deriving today's date on any device timezone.
+export function getTodayIstDate() {
+  const istOffsetMs = 5.5 * 60 * 60 * 1000;
+
+  return new Date(Date.now() + istOffsetMs).toISOString().slice(0, 10);
+}
+
 export function formatSlotDate(isoDate: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
   if (!match) {

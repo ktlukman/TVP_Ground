@@ -9,6 +9,7 @@ Built with Expo (SDK 58), Expo Router, and React Native.
 - **Welcome / Landing** (`src/app/index.tsx`) — hero, live today's ground availability loaded from Supabase, facility highlights, and contact details.
 - **User Login** (`src/app/login.tsx`) — Supabase sign-in with mobile number or email, remember me, forgot-password notice, and link to registration.
 - **User Registration** (`src/app/register.tsx`) — creates a Supabase auth user and profile with name, mobile, optional email, password confirmation, and terms acceptance.
+- **User Dashboard** (`src/app/dashboard.tsx`) — authenticated dashboard with live today's availability, active booking count and next match, upcoming booking cards (details within 12 hours, online cancellation before the 12-hour cutoff), and previous completed/cancelled bookings. Responsive sidebar on desktop and top bar, drawer, and bottom navigation on mobile.
 
 ## Get started
 
@@ -30,6 +31,8 @@ The Supabase project URL and publishable key are configured in `.env` (see `.env
 - **`public.ground_availability`** — per-date, per-hour overrides (`slot_date`, `start_hour` 6–23, `status`: `available`, `booked`, `maintenance`, or `unavailable`). Missing rows for future hours default to available. Row Level Security allows public read-only access; writes require the service role. The migration includes a few clearly labelled sample rows for today/tomorrow.
 - **RPC `get_today_ground_availability()`** — returns all 18 hourly slots for today in IST, marks already-started hours as `past`, and joins the override table for configured statuses.
 - **Landing availability UI** — `src/hooks/use-today-availability.ts` and `src/lib/ground-availability.ts` fetch the RPC and compute the summary pills and Morning/Afternoon/Evening (6 AM–12 AM) slot summaries. While loading it shows a spinner; on failure it shows a retry button.
+- **`public.bookings`** — bookings owned by authenticated users (`booking_code`, `slot_date`, `start_hour` 6–23, `duration_hours`, `status`: `upcoming`, `completed`, or `cancelled`, timestamps). Row Level Security lets signed-in users read only their own bookings and cancel their own upcoming bookings up to 12 hours before the slot start. The migration seeds sample bookings for the demo dashboard account (`dashboard.e2e@tvpg.app`) and should be removed once real booking creation is live.
+- **Dashboard bookings UI** — `src/hooks/use-user-bookings.ts` and `src/lib/bookings.ts` load and group the signed-in user's bookings, format slot times/dates and the next-match hint, and submit cancellations. Upcoming cards show **Details** inside the 12-hour window and **Cancel Booking** before it, with a confirmation dialog.
 - **Client** — `src/lib/supabase.ts` (session storage, including Remember Me), `src/lib/auth.ts` (register/login/profile helpers), and `src/providers/auth-provider.tsx` (session context). The landing header and hero switch to **Logout** while signed in.
 - Database migrations are recorded in `supabase/migrations/`.
 
@@ -40,11 +43,12 @@ src/
   app/                 Expo Router screens and root layout
   components/
     auth/              Login and registration form components
+    dashboard/         Dashboard shell, content, and cancel booking dialog
     ui/                Shared primitives (icons, status pills)
     welcome-landing/   Welcome / Landing screen sections
   constants/theme.ts   Design tokens (colors, typography, spacing, layout)
-  hooks/               Shared hooks (breakpoints, today's availability)
-  lib/                 Supabase client, auth actions, availability helpers
+  hooks/               Shared hooks (breakpoints, today's availability, user bookings)
+  lib/                 Supabase client, auth actions, availability and booking helpers
   providers/           Auth session context provider
 supabase/
   functions/auth/      Registration/login Edge Function

@@ -54,10 +54,7 @@ export default function LoginScreen() {
       return;
     }
 
-    setNotice({
-      tone: 'info',
-      message: 'Login successful. Welcome back to Thiruvegappura Ground Booking!',
-    });
+    router.replace('/dashboard');
   };
 
   const handleForgotPassword = () => {

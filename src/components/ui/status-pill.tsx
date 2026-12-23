@@ -2,9 +2,15 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Colors, Radius, Typography } from '@/constants/theme';
 
-export type PillTone = 'available' | 'booked' | 'unavailable';
+export type PillTone =
+  | 'available'
+  | 'booked'
+  | 'unavailable'
+  | 'upcoming'
+  | 'completed'
+  | 'cancelled';
 
-const TONES: Record<PillTone, { background: string; text: string; dot: string }> = {
+const TONES: Record<PillTone, { background: string; text: string; dot?: string }> = {
   available: {
     background: Colors.slotAvailableBg,
     text: Colors.onSlotAvailableBg,
@@ -20,19 +26,35 @@ const TONES: Record<PillTone, { background: string; text: string; dot: string }>
     text: Colors.onSlotUnavailableBg,
     dot: Colors.slotUnavailable,
   },
+  upcoming: {
+    background: Colors.successContainer,
+    text: Colors.onSuccessContainer,
+    dot: Colors.success,
+  },
+  completed: {
+    background: Colors.surfaceContainer,
+    text: Colors.onSurfaceVariant,
+  },
+  cancelled: {
+    background: Colors.errorContainer,
+    text: Colors.onErrorContainer,
+  },
 };
 
 type StatusPillProps = {
   label: string;
   tone: PillTone;
+  showDot?: boolean;
 };
 
-export function StatusPill({ label, tone }: StatusPillProps) {
+export function StatusPill({ label, tone, showDot = true }: StatusPillProps) {
   const palette = TONES[tone];
 
   return (
     <View style={[styles.pill, { backgroundColor: palette.background }]}>
-      <View style={[styles.dot, { backgroundColor: palette.dot }]} />
+      {showDot && palette.dot ? (
+        <View style={[styles.dot, { backgroundColor: palette.dot }]} />
+      ) : null}
       <Text style={[styles.label, { color: palette.text }]}>{label}</Text>
     </View>
   );
@@ -46,6 +68,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: Radius.full,
+    flexShrink: 0,
   },
   dot: {
     width: 8,

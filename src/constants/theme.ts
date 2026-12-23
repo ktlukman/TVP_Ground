@@ -27,6 +27,14 @@ export const Colors = {
   onError: '#FFFFFF',
   errorContainer: '#FEE2E2',
   onErrorContainer: '#7F1D1D',
+  success: '#15803D',
+  onSuccess: '#FFFFFF',
+  successContainer: '#DCFCE7',
+  onSuccessContainer: '#052E16',
+  warning: '#B45309',
+  onWarning: '#FFFFFF',
+  warningContainer: '#FEF3C7',
+  onWarningContainer: '#78350F',
   slotAvailable: '#15803D',
   slotAvailableBg: '#DCFCE7',
   onSlotAvailableBg: '#052E16',
@@ -47,6 +55,7 @@ export const Fonts = {
   body: 'Inter_400Regular',
   label: 'Inter_500Medium',
   labelSemiBold: 'Inter_600SemiBold',
+  mono: 'SourceCodePro_600SemiBold',
 } as const;
 
 export const Radius = {
@@ -60,6 +69,10 @@ export const Radius = {
 
 export const Layout = {
   maxWidth: 1152,
+  dashboardMaxWidth: 1024,
+  dashboardSidebarWidth: 256,
+  dashboardTopBarHeight: 64,
+  dashboardBottomNavHeight: 64,
   authHeaderMaxWidth: 768,
   authCardMaxWidth: 448,
   breakpointSm: 640,
@@ -80,6 +93,12 @@ export const Typography = {
     fontFamily: Fonts.display,
     fontSize: 28,
     lineHeight: 36,
+    letterSpacing: -0.25,
+  },
+  headlineLg: {
+    fontFamily: Fonts.display,
+    fontSize: 32,
+    lineHeight: 40,
     letterSpacing: -0.25,
   },
   headlineMd: {
@@ -129,5 +148,11 @@ export const Typography = {
     fontSize: 12,
     lineHeight: 16,
     letterSpacing: 0.2,
+  },
+  monoMd: {
+    fontFamily: Fonts.mono,
+    fontSize: 14,
+    lineHeight: 20,
+    letterSpacing: 0.5,
   },
 } as const satisfies Record<string, TextStyle>;

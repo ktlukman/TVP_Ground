@@ -3,6 +3,7 @@ import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
 import { Poppins_600SemiBold } from '@expo-google-fonts/poppins/600SemiBold';
 import { Poppins_700Bold } from '@expo-google-fonts/poppins/700Bold';
+import { SourceCodePro_600SemiBold } from '@expo-google-fonts/source-code-pro/600SemiBold';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -21,6 +22,7 @@ export default function RootLayout() {
     Inter_600SemiBold,
     Poppins_600SemiBold,
     Poppins_700Bold,
+    SourceCodePro_600SemiBold,
   });
 
   useEffect(() => {
