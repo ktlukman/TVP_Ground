@@ -10,7 +10,8 @@ Built with Expo (SDK 58), Expo Router, and React Native.
 - **User Login** (`src/app/login.tsx`) — Supabase sign-in with mobile number or email, remember me, forgot-password notice, and link to registration.
 - **User Registration** (`src/app/register.tsx`) — creates a Supabase auth user and profile with name, mobile, optional email, password confirmation, and terms acceptance.
 - **User Dashboard** (`src/app/dashboard.tsx`) — authenticated dashboard with live today's availability, active booking count and next match, upcoming booking cards (details within 12 hours, online cancellation before the 12-hour cutoff), and previous completed/cancelled bookings. Responsive sidebar on desktop and top bar, drawer, and bottom navigation on mobile.
-- **Select Date & Slots** (`src/app/select-date-slots.tsx`) — authenticated 7-day date strip and all 18 one-hour slots (6:00 AM–12:00 AM) with live availability states (available, booked, maintenance/unavailable, past), slot legend, auto-selected first available slot, selected-slot summary bar, and Continue to Booking action. Responsive 2/3/4-column slot grid. The confirmation/booking step is still a placeholder.
+- **Select Date & Slots** (`src/app/select-date-slots.tsx`) — authenticated 7-day date strip and all 18 one-hour slots (6:00 AM–12:00 AM) with live availability states (available, booked, maintenance/unavailable, past), slot legend, auto-selected first available slot, selected-slot summary bar, and Continue to Booking action. Responsive 2/3/4-column slot grid.
+- **Booking Confirmation** (`src/app/booking-confirmation.tsx`) — focused review-and-confirm flow for the selected slot: booking details, 12-hour cancellation notice, Confirm Booking action backed by the `create_ground_booking` RPC, and a success state with the booking reference number and links back to the dashboard.
 
 ## Get started
 
@@ -35,6 +36,7 @@ The Supabase project URL and publishable key are configured in `.env` (see `.env
 - **`public.bookings`** — bookings owned by authenticated users (`booking_code`, `slot_date`, `start_hour` 6–23, `duration_hours`, `status`: `upcoming`, `completed`, or `cancelled`, timestamps). Row Level Security lets signed-in users read only their own bookings and cancel their own upcoming bookings up to 12 hours before the slot start. The migration seeds sample bookings for the demo dashboard account (`dashboard.e2e@tvpg.app`) and should be removed once real booking creation is live.
 - **Dashboard bookings UI** — `src/hooks/use-user-bookings.ts` and `src/lib/bookings.ts` load and group the signed-in user's bookings, format slot times/dates and the next-match hint, and submit cancellations. Upcoming cards show **Details** inside the 12-hour window and **Cancel Booking** before it, with a confirmation dialog.
 - **Slot picker UI** — `src/hooks/use-day-availability.ts`, `src/components/booking/select-date-slots-content.tsx`, and `src/components/booking/booking-summary-bar.tsx` implement the date strip, slot legend, responsive slot grid, loading/error/empty states, and sticky selected-slot bar.
+- **RPC `create_ground_booking(p_slot_date, p_start_hour)`** — atomically validates that the selected 1-hour slot is still available (not past, overridden, or already booked) and creates an `upcoming` booking for the signed-in user with the next `TGP-YYYY-NNNN` reference code. Booking confirmation UI (`src/components/booking/booking-confirmation-content.tsx`) handles review, submission, inline errors, and the success state.
 - **Client** — `src/lib/supabase.ts` (session storage, including Remember Me), `src/lib/auth.ts` (register/login/profile helpers), and `src/providers/auth-provider.tsx` (session context). The landing header and hero switch to **Logout** while signed in.
 - Database migrations are recorded in `supabase/migrations/`.
 
@@ -45,7 +47,7 @@ src/
   app/                 Expo Router screens and root layout
   components/
     auth/              Login and registration form components
-    booking/           Date/slot picker content and booking summary bar
+    booking/           Date/slot picker, summary bar, and confirmation content
     dashboard/         Dashboard shell, content, and cancel booking dialog
     ui/                Shared primitives (icons, status pills)
     welcome-landing/   Welcome / Landing screen sections

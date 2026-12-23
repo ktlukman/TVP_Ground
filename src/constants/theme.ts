@@ -75,6 +75,7 @@ export const Layout = {
   dashboardBottomNavHeight: 64,
   authHeaderMaxWidth: 768,
   authCardMaxWidth: 448,
+  focusedMaxWidth: 672,
   breakpointSm: 640,
   breakpointMd: 768,
   breakpointLg: 1024,

@@ -117,7 +117,10 @@ function AuthenticatedSelectDateSlots() {
       return;
     }
 
-    showComingSoon('Booking Confirmation');
+    router.push({
+      pathname: '/booking-confirmation',
+      params: { date: selectedDate, hour: String(selectedSlot.startHour) },
+    });
   };
 
   const handleLogout = async () => {

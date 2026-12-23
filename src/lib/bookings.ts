@@ -19,6 +19,10 @@ export type UserBookings = {
 
 export type CancelBookingResult = { ok: true } | { ok: false; message: string };
 
+export type CreateBookingResult =
+  | { ok: true; booking: Booking }
+  | { ok: false; message: string };
+
 type BookingRow = {
   id: string;
   booking_code: string;
@@ -86,6 +90,39 @@ export function formatBookingTimeRange(startHour: number, durationHours = 1) {
 
 export function formatBookingDuration(durationHours: number) {
   return `${durationHours} ${durationHours === 1 ? 'Hour' : 'Hours'}`;
+}
+
+function formatCancellationDeadline(slotDate: string, startHour: number) {
+  const start = getSlotStartDate(slotDate, startHour);
+  if (!start) {
+    return null;
+  }
+
+  const deadline = new Date(start.getTime() - CANCELLATION_WINDOW_MS + IST_OFFSET_MS);
+  const deadlineDate = [
+    deadline.getUTCFullYear(),
+    String(deadline.getUTCMonth() + 1).padStart(2, '0'),
+    String(deadline.getUTCDate()).padStart(2, '0'),
+  ].join('-');
+
+  return `${formatHourLabel(deadline.getUTCHours())} on ${formatSlotDate(deadlineDate)}`;
+}
+
+export function formatBookingCancellationNotice(
+  slotDate: string,
+  startHour: number,
+  now = Date.now()
+) {
+  const deadline = formatCancellationDeadline(slotDate, startHour);
+  if (!deadline) {
+    return 'You can cancel this booking up to 12 hours before start time.';
+  }
+
+  if (canCancelBooking({ slotDate, startHour }, now)) {
+    return `You can cancel this booking up to 12 hours before start time (until ${deadline}).`;
+  }
+
+  return `Online cancellation closes 12 hours before start time (${deadline}); this slot is already within that window.`;
 }
 
 export function formatBookingDateLine(booking: Booking) {
@@ -183,6 +220,93 @@ export async function fetchUserBookings(): Promise<UserBookings> {
   previous.sort((a, b) => startTime(b) - startTime(a));
 
   return { upcoming, previous };
+}
+
+export async function createGroundBooking(
+  slotDate: string,
+  startHour: number
+): Promise<CreateBookingResult> {
+  try {
+    const { data, error } = await supabase.rpc('create_ground_booking', {
+      p_slot_date: slotDate,
+      p_start_hour: startHour,
+    });
+
+    if (error) {
+      const errorText = `${error.code ?? ''} ${error.message ?? ''} ${error.details ?? ''} ${error.hint ?? ''}`;
+
+      if (errorText.includes('SLOT_IN_PAST')) {
+        return {
+          ok: false,
+          message: 'This slot has already started. Please go back and choose another available slot.',
+        };
+      }
+
+      if (errorText.includes('SLOT_UNAVAILABLE')) {
+        return {
+          ok: false,
+          message: 'Sorry, this slot is no longer available. Please go back and choose another slot.',
+        };
+      }
+
+      if (errorText.includes('AUTH_REQUIRED') || error.code === '42501') {
+        return {
+          ok: false,
+          message: 'Your session has expired. Please log in again to confirm your booking.',
+        };
+      }
+
+      if (errorText.includes('INVALID_SLOT')) {
+        return {
+          ok: false,
+          message: 'The selected slot is invalid. Please go back and choose another slot.',
+        };
+      }
+
+      return {
+        ok: false,
+        message: 'Unable to confirm your booking right now. Please try again.',
+      };
+    }
+
+    const rows = Array.isArray(data) ? (data as BookingRow[]) : [];
+    const row = rows[0];
+
+    if (
+      !row ||
+      typeof row.id !== 'string' ||
+      typeof row.booking_code !== 'string' ||
+      typeof row.slot_date !== 'string' ||
+      !Number.isInteger(row.start_hour) ||
+      !Number.isInteger(row.duration_hours) ||
+      typeof row.status !== 'string' ||
+      !isBookingStatus(row.status)
+    ) {
+      return {
+        ok: false,
+        message:
+          'We could not verify the confirmed booking. Please check My Bookings before trying again.',
+      };
+    }
+
+    return {
+      ok: true,
+      booking: {
+        id: row.id,
+        code: row.booking_code,
+        slotDate: row.slot_date,
+        startHour: row.start_hour,
+        durationHours: row.duration_hours,
+        status: row.status,
+      },
+    };
+  } catch {
+    return {
+      ok: false,
+      message:
+        'Unable to reach the server. Please check your internet connection and try again.',
+    };
+  }
 }
 
 export async function cancelBooking(bookingId: string): Promise<CancelBookingResult> {
