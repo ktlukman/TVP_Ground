@@ -6,25 +6,37 @@ export type PillTone =
   | 'available'
   | 'booked'
   | 'unavailable'
+  | 'selected'
   | 'upcoming'
   | 'completed'
   | 'cancelled';
 
-const TONES: Record<PillTone, { background: string; text: string; dot?: string }> = {
+const TONES: Record<
+  PillTone,
+  { background: string; text: string; dot?: string; border?: string }
+> = {
   available: {
     background: Colors.slotAvailableBg,
     text: Colors.onSlotAvailableBg,
     dot: Colors.slotAvailable,
+    border: 'rgba(21, 128, 61, 0.4)',
   },
   booked: {
     background: Colors.slotBookedBg,
     text: Colors.onSlotBookedBg,
     dot: Colors.slotBooked,
+    border: 'rgba(220, 38, 38, 0.4)',
   },
   unavailable: {
     background: Colors.slotUnavailableBg,
     text: Colors.onSlotUnavailableBg,
     dot: Colors.slotUnavailable,
+    border: Colors.outlineVariant,
+  },
+  selected: {
+    background: Colors.slotSelected,
+    text: Colors.onPrimary,
+    dot: Colors.onPrimary,
   },
   upcoming: {
     background: Colors.successContainer,
@@ -45,13 +57,26 @@ type StatusPillProps = {
   label: string;
   tone: PillTone;
   showDot?: boolean;
+  bordered?: boolean;
 };
 
-export function StatusPill({ label, tone, showDot = true }: StatusPillProps) {
+export function StatusPill({
+  label,
+  tone,
+  showDot = true,
+  bordered = false,
+}: StatusPillProps) {
   const palette = TONES[tone];
 
   return (
-    <View style={[styles.pill, { backgroundColor: palette.background }]}>
+    <View
+      style={[
+        styles.pill,
+        { backgroundColor: palette.background },
+        bordered && palette.border
+          ? { borderWidth: 1, borderColor: palette.border }
+          : null,
+      ]}>
       {showDot && palette.dot ? (
         <View style={[styles.dot, { backgroundColor: palette.dot }]} />
       ) : null}

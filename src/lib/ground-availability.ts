@@ -12,6 +12,8 @@ export type TodayAvailability = {
   slots: SlotAvailability[];
 };
 
+export type DayAvailability = TodayAvailability;
+
 export type DayAvailabilityCounts = {
   available: number;
   booked: number;
@@ -55,18 +57,26 @@ const MONTHS = [
   'Nov',
   'Dec',
 ] as const;
+const MONTHS_FULL = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;
 
 function isSlotStatus(value: string): value is SlotStatus {
   return (SLOT_STATUSES as readonly string[]).includes(value);
 }
 
-export async function fetchTodayAvailability(): Promise<TodayAvailability> {
-  const { data, error } = await supabase.rpc('get_today_ground_availability');
-
-  if (error) {
-    throw new Error(error.message);
-  }
-
+function parseAvailabilityRows(data: unknown): TodayAvailability {
   const rows = Array.isArray(data) ? (data as AvailabilityRow[]) : [];
   const slots: SlotAvailability[] = [];
   let date: string | null = null;
@@ -96,6 +106,28 @@ export async function fetchTodayAvailability(): Promise<TodayAvailability> {
   slots.sort((a, b) => a.startHour - b.startHour);
 
   return { date, slots };
+}
+
+export async function fetchTodayAvailability(): Promise<TodayAvailability> {
+  const { data, error } = await supabase.rpc('get_today_ground_availability');
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return parseAvailabilityRows(data);
+}
+
+export async function fetchDayAvailability(isoDate: string): Promise<DayAvailability> {
+  const { data, error } = await supabase.rpc('get_ground_availability_for_date', {
+    p_slot_date: isoDate,
+  });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return parseAvailabilityRows(data);
 }
 
 export function countDayAvailability(slots: SlotAvailability[]): DayAvailabilityCounts {
@@ -139,6 +171,79 @@ export function formatSlotDate(isoDate: string) {
   const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
 
   return `${WEEKDAYS[weekday]}, ${String(day).padStart(2, '0')} ${MONTHS[month - 1]} ${year}`;
+}
+
+export function formatSlotDateShort(isoDate: string) {
+  return formatSlotDate(isoDate).replace(/ \d{4}$/, '');
+}
+
+export function formatMonthYear(isoDate: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!match) {
+    return isoDate;
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+
+  if (month < 1 || month > 12) {
+    return isoDate;
+  }
+
+  return `${MONTHS_FULL[month - 1]} ${year}`;
+}
+
+export function getDayOfMonthLabel(isoDate: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!match) {
+    return isoDate;
+  }
+
+  return String(Number(match[3]));
+}
+
+export function getMonthShortLabel(isoDate: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!match) {
+    return isoDate;
+  }
+
+  const month = Number(match[2]);
+  if (month < 1 || month > 12) {
+    return isoDate;
+  }
+
+  return MONTHS[month - 1];
+}
+
+export function getWeekdayShortLabel(isoDate: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!match) {
+    return isoDate;
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+
+  if (month < 1 || month > 12 || day < 1 || day > 31) {
+    return isoDate;
+  }
+
+  return WEEKDAYS[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];
+}
+
+export function addDaysToIsoDate(isoDate: string, days: number) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!match) {
+    return isoDate;
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+
+  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
 }
 
 export function formatHourLabel(hour24: number) {

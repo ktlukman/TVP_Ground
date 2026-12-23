@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AboutSection } from '@/components/welcome-landing/about-section';
@@ -18,12 +18,12 @@ export default function WelcomeLandingScreen() {
   const { session, signOut } = useAuth();
   const isAuthenticated = Boolean(session);
 
-  const showComingSoon = (title: string) => {
-    Alert.alert(title, 'This flow will be added in a future update.');
-  };
-
   const handleLoginPress = () => {
     router.push('/login');
+  };
+
+  const handleBookSlotPress = () => {
+    router.push(isAuthenticated ? '/select-date-slots' : '/login');
   };
 
   const handleLogoutPress = () => {
@@ -38,7 +38,7 @@ export default function WelcomeLandingScreen() {
         isAuthenticated={isAuthenticated}
         onLoginPress={handleLoginPress}
         onLogoutPress={handleLogoutPress}
-        onBookSlotPress={() => showComingSoon('Book a Slot')}
+        onBookSlotPress={handleBookSlotPress}
       />
 
       <ScrollView
@@ -49,13 +49,13 @@ export default function WelcomeLandingScreen() {
           isSm={isSm}
           isLg={isLg}
           isAuthenticated={isAuthenticated}
-          onBookSlotPress={() => showComingSoon('Book a Slot')}
+          onBookSlotPress={handleBookSlotPress}
           onLoginPress={handleLoginPress}
           onLogoutPress={handleLogoutPress}
         />
         <AvailabilitySection
           isSm={isSm}
-          onViewAllSlotsPress={() => showComingSoon('Select Date & Slots')}
+          onViewAllSlotsPress={handleBookSlotPress}
         />
         <AboutSection isSm={isSm} isMd={isMd} />
         <Footer isSm={isSm} isMd={isMd} bottomInset={insets.bottom} />

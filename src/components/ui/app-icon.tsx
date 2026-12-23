@@ -11,14 +11,31 @@ const ICONS = {
   },
   arrowBack: { ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' },
   arrowForward: { ios: 'arrow.right', android: 'arrow_forward', web: 'arrow_forward' },
+  block: { ios: 'nosign', android: 'block', web: 'block' },
+  build: { ios: 'wrench.and.screwdriver', android: 'build', web: 'build' },
   calendarAddOn: {
     ios: 'calendar.badge.plus',
     android: 'calendar_add_on',
     web: 'calendar_add_on',
   },
+  calendarMonth: {
+    ios: 'calendar',
+    android: 'calendar_month',
+    web: 'calendar_month',
+  },
   call: { ios: 'phone.fill', android: 'call', web: 'call' },
   check: { ios: 'checkmark', android: 'check', web: 'check' },
+  checkCircle: {
+    ios: 'checkmark.circle.fill',
+    android: 'check_circle',
+    web: 'check_circle',
+  },
   close: { ios: 'xmark', android: 'close', web: 'close' },
+  doNotDisturbOn: {
+    ios: 'minus.circle.fill',
+    android: 'do_not_disturb_on',
+    web: 'do_not_disturb_on',
+  },
   dashboard: { ios: 'square.grid.2x2.fill', android: 'dashboard', web: 'dashboard' },
   error: { ios: 'exclamationmark.circle.fill', android: 'error', web: 'error' },
   eventAvailable: {
@@ -60,6 +77,11 @@ const ICONS = {
   soccer: { ios: 'soccerball', android: 'sports_soccer', web: 'sports_soccer' },
   stadium: { ios: 'sportscourt.fill', android: 'stadium', web: 'stadium' },
   sunny: { ios: 'sun.max.fill', android: 'wb_sunny', web: 'wb_sunny' },
+  taskAlt: {
+    ios: 'checkmark.circle.fill',
+    android: 'task_alt',
+    web: 'task_alt',
+  },
   verified: { ios: 'checkmark.seal.fill', android: 'verified', web: 'verified' },
   visibility: { ios: 'eye.fill', android: 'visibility', web: 'visibility' },
   visibilityOff: {

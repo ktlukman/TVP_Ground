@@ -35,6 +35,10 @@ type DashboardShellProps = {
   children: ReactNode;
   profile: UserProfile | null;
   activeSection?: DashboardSection;
+  title?: string;
+  onBackPress?: () => void;
+  headerBadge?: string;
+  bottomBar?: ReactNode;
   onHomePress: () => void;
   onNavigate: (section: DashboardSection) => void;
   onLogout: () => void | Promise<void>;
@@ -44,6 +48,10 @@ export function DashboardShell({
   children,
   profile,
   activeSection = 'dashboard',
+  title = 'Dashboard',
+  onBackPress,
+  headerBadge,
+  bottomBar,
   onHomePress,
   onNavigate,
   onLogout,
@@ -149,16 +157,19 @@ export function DashboardShell({
           </View>
         </View>
 
-        <ScrollView
-          style={styles.mainScroll}
-          contentContainerStyle={[
-            styles.mainContent,
-            styles.desktopMainContent,
-            { paddingBottom: 32 + insets.bottom },
-          ]}
-          showsVerticalScrollIndicator={false}>
-          <View style={styles.mainInner}>{children}</View>
-        </ScrollView>
+        <View style={styles.desktopMainColumn}>
+          <ScrollView
+            style={styles.mainScroll}
+            contentContainerStyle={[
+              styles.mainContent,
+              styles.desktopMainContent,
+              { paddingBottom: (bottomBar ? 24 : 32) + insets.bottom },
+            ]}
+            showsVerticalScrollIndicator={false}>
+            <View style={styles.mainInner}>{children}</View>
+          </ScrollView>
+          {bottomBar}
+        </View>
       </View>
     );
   }
@@ -167,20 +178,51 @@ export function DashboardShell({
     <View style={styles.mobileLayout}>
       <View style={[styles.mobileTopBar, { paddingTop: insets.top }]}>
         <View style={styles.mobileTopBarInner}>
-          <View style={styles.mobileTitleRow}>
-            <View style={styles.mobileLogo}>
-              <AppIcon name="stadium" size={18} color={Colors.onPrimary} />
+          {onBackPress ? (
+            <View style={styles.mobileTitleRow}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Go back"
+                onPress={onBackPress}
+                style={({ pressed }) => [
+                  styles.mobileBackButton,
+                  pressed && styles.menuButtonPressed,
+                ]}>
+                <AppIcon name="arrowBack" size={20} color={Colors.onSurface} />
+              </Pressable>
+              <Text style={styles.mobileTitle} numberOfLines={1}>
+                {title}
+              </Text>
             </View>
-            <Text style={styles.mobileTitle}>Dashboard</Text>
-          </View>
+          ) : (
+            <View style={styles.mobileTitleRow}>
+              <View style={styles.mobileLogo}>
+                <AppIcon name="stadium" size={18} color={Colors.onPrimary} />
+              </View>
+              <Text style={styles.mobileTitle} numberOfLines={1}>
+                {title}
+              </Text>
+            </View>
+          )}
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Open menu"
-            onPress={() => setMenuOpen(true)}
-            style={({ pressed }) => [styles.menuButton, pressed && styles.menuButtonPressed]}>
-            <AppIcon name="menu" size={20} color={Colors.onSurface} />
-          </Pressable>
+          {onBackPress ? (
+            headerBadge ? (
+              <View style={styles.headerBadge}>
+                <Text style={styles.headerBadgeLabel}>{headerBadge}</Text>
+              </View>
+            ) : null
+          ) : (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Open menu"
+              onPress={() => setMenuOpen(true)}
+              style={({ pressed }) => [
+                styles.menuButton,
+                pressed && styles.menuButtonPressed,
+              ]}>
+              <AppIcon name="menu" size={20} color={Colors.onSurface} />
+            </Pressable>
+          )}
         </View>
       </View>
 
@@ -190,13 +232,16 @@ export function DashboardShell({
           styles.mainContent,
           styles.mobileMainContent,
           {
-            paddingBottom:
-              24 + Layout.dashboardBottomNavHeight + insets.bottom,
+            paddingBottom: bottomBar
+              ? 24 + insets.bottom
+              : 24 + Layout.dashboardBottomNavHeight + insets.bottom,
           },
         ]}
         showsVerticalScrollIndicator={false}>
         <View style={styles.mainInner}>{children}</View>
       </ScrollView>
+
+      {bottomBar}
 
       <View style={[styles.bottomNav, { paddingBottom: insets.bottom }]}>
         {BOTTOM_NAV_ITEMS.map((item) => {
@@ -302,6 +347,10 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     backgroundColor: Colors.surface,
+  },
+  desktopMainColumn: {
+    flex: 1,
+    minWidth: 0,
   },
   sidebar: {
     width: Layout.dashboardSidebarWidth,
@@ -464,6 +513,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
+    flexShrink: 1,
+    minWidth: 0,
+  },
+  mobileBackButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: Colors.surfaceContainerLow,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
   },
   mobileLogo: {
     width: 36,
@@ -476,6 +536,18 @@ const styles = StyleSheet.create({
   mobileTitle: {
     ...Typography.titleMd,
     color: Colors.onSurface,
+    flexShrink: 1,
+  },
+  headerBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: Radius.full,
+    backgroundColor: Colors.primaryContainer,
+    flexShrink: 0,
+  },
+  headerBadgeLabel: {
+    ...Typography.labelSm,
+    color: Colors.primary,
   },
   menuButton: {
     width: 44,
