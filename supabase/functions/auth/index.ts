@@ -96,7 +96,7 @@ Deno.serve(async (req) => {
   }
 
   const action = body.action;
-  if (action !== 'register' && action !== 'login') {
+  if (action !== 'register' && action !== 'login' && action !== 'change_password') {
     return fail('Unsupported action.', 400);
   }
 
@@ -116,6 +116,66 @@ Deno.serve(async (req) => {
   const authClient = createClient(url, publishableKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
+
+  if (action === 'change_password') {
+    const currentPassword =
+      typeof body.currentPassword === 'string' ? body.currentPassword : '';
+    const newPassword = typeof body.newPassword === 'string' ? body.newPassword : '';
+
+    if (!currentPassword) {
+      return fail('Please enter your current password.', 400);
+    }
+    if (newPassword.length < 6 || newPassword.length > 72) {
+      return fail('New password must be at least 6 characters.', 400);
+    }
+
+    const authHeader = req.headers.get('Authorization') ?? '';
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if (!token) {
+      return fail('Please log in to continue.', 401);
+    }
+
+    const { data: userData, error: userError } = await authClient.auth.getUser(token);
+    if (userError || !userData.user) {
+      return fail('Your session has expired. Please log in again.', 401);
+    }
+
+    const { data: profile, error: profileError } = await admin
+      .from('profiles')
+      .select('mobile')
+      .eq('id', userData.user.id)
+      .maybeSingle();
+
+    if (profileError || !profile?.mobile) {
+      console.error('Profile lookup during password change failed', profileError);
+      return fail('Unable to update your password right now. Please try again.', 500);
+    }
+
+    const authEmail = mobileToAuthEmail(profile.mobile);
+    const { error: verifyError } = await authClient.auth.signInWithPassword({
+      email: authEmail,
+      password: currentPassword,
+    });
+
+    if (verifyError) {
+      if (typeof verifyError.status === 'number' && verifyError.status >= 500) {
+        console.error('Password verification failed with server error', verifyError);
+        return fail('Unable to update your password right now. Please try again.', 500);
+      }
+      return fail('Current password is incorrect.', 401);
+    }
+
+    const { error: updateError } = await admin.auth.admin.updateUserById(userData.user.id, {
+      password: newPassword,
+    });
+
+    if (updateError) {
+      console.error('Password update failed', updateError);
+      return fail('Unable to update your password right now. Please try again.', 500);
+    }
+
+    return json({ success: true });
+  }
 
   if (action === 'register') {
     const fullName =

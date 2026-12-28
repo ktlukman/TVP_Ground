@@ -176,6 +176,7 @@ export function DashboardShell({
               styles.desktopMainContent,
               { paddingBottom: (bottomBar ? 24 : 32) + insets.bottom },
             ]}
+            keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}>
             <View style={styles.mainInner}>{children}</View>
           </ScrollView>
@@ -260,6 +261,7 @@ export function DashboardShell({
               : 24 + Layout.dashboardBottomNavHeight + insets.bottom,
           },
         ]}
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
         <View style={styles.mainInner}>{children}</View>
       </ScrollView>

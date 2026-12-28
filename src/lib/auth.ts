@@ -14,6 +14,17 @@ export type AuthActionResult =
   | { ok: true; session: Session | null }
   | { ok: false; message: string };
 
+export type UpdateProfileInput = {
+  fullName: string;
+  email: string | null;
+};
+
+export type ProfileUpdateResult =
+  | { ok: true; profile: UserProfile }
+  | { ok: false; message: string };
+
+export type AccountActionResult = { ok: true } | { ok: false; message: string };
+
 type AuthFunctionResponse = {
   success?: boolean;
   session?: {
@@ -171,6 +182,15 @@ export function profileFromUser(user: User): UserProfile {
   };
 }
 
+function mapProfileRow(profile: ProfileRow): UserProfile {
+  return {
+    id: profile.id,
+    fullName: profile.full_name,
+    mobile: profile.mobile,
+    email: profile.email,
+  };
+}
+
 export async function fetchProfile(userId: string): Promise<UserProfile | null> {
   const { data, error } = await supabase
     .from('profiles')
@@ -182,14 +202,77 @@ export async function fetchProfile(userId: string): Promise<UserProfile | null> 
     return null;
   }
 
-  const profile = data as ProfileRow;
+  return mapProfileRow(data as ProfileRow);
+}
 
-  return {
-    id: profile.id,
-    fullName: profile.full_name,
-    mobile: profile.mobile,
-    email: profile.email,
-  };
+export async function updateUserProfile(
+  userId: string,
+  input: UpdateProfileInput
+): Promise<ProfileUpdateResult> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .update({
+      full_name: input.fullName,
+      email: input.email,
+    })
+    .eq('id', userId)
+    .select('id, full_name, mobile, email')
+    .maybeSingle();
+
+  if (error) {
+    if (error.code === '23505') {
+      return {
+        ok: false,
+        message: 'An account with this email address already exists.',
+      };
+    }
+    if (error.code === '23514') {
+      return {
+        ok: false,
+        message: 'Please check your name and email address and try again.',
+      };
+    }
+    return {
+      ok: false,
+      message: 'Unable to update your profile right now. Please try again.',
+    };
+  }
+
+  if (!data) {
+    return {
+      ok: false,
+      message: 'Unable to update your profile right now. Please try again.',
+    };
+  }
+
+  const profile = mapProfileRow(data as ProfileRow);
+
+  // Keep auth metadata in sync so header/sidebar fallbacks use the latest values.
+  await supabase.auth.updateUser({
+    data: {
+      full_name: profile.fullName,
+      email: profile.email,
+    },
+  });
+
+  return { ok: true, profile };
+}
+
+export async function changeAccountPassword(params: {
+  currentPassword: string;
+  newPassword: string;
+}): Promise<AccountActionResult> {
+  const result = await invokeAuthAction({
+    action: 'change_password',
+    currentPassword: params.currentPassword,
+    newPassword: params.newPassword,
+  });
+
+  if (!result.ok) {
+    return result;
+  }
+
+  return { ok: true };
 }
 
 export async function signOut() {

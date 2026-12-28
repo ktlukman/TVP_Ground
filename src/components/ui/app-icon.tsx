@@ -31,12 +31,18 @@ const ICONS = {
     android: 'check_circle',
     web: 'check_circle',
   },
+  chevronRight: {
+    ios: 'chevron.right',
+    android: 'chevron_right',
+    web: 'chevron_right',
+  },
   close: { ios: 'xmark', android: 'close', web: 'close' },
   doNotDisturbOn: {
     ios: 'minus.circle.fill',
     android: 'do_not_disturb_on',
     web: 'do_not_disturb_on',
   },
+  edit: { ios: 'pencil', android: 'edit', web: 'edit' },
   dashboard: { ios: 'square.grid.2x2.fill', android: 'dashboard', web: 'dashboard' },
   error: { ios: 'exclamationmark.circle.fill', android: 'error', web: 'error' },
   eventAvailable: {

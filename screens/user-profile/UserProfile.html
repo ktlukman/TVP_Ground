@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Thiruvegappura Panchayat Ground Booking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="145f9da741ee51c3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#052E16',
+        'secondary': '#166534',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E8F5E9',
+        'on-secondary-container': '#14532D',
+        'surface': '#F8FAF4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F6EE',
+        'surface-container': '#E9EFE4',
+        'surface-container-high': '#DFE7D9',
+        'on-surface': '#111813',
+        'on-surface-variant': '#404941',
+        'outline': '#6B756C',
+        'outline-variant': '#CBD5C9',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#052E16',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'slot-available': '#15803D',
+        'on-slot-available': '#FFFFFF',
+        'slot-available-bg': '#DCFCE7',
+        'on-slot-available-bg': '#052E16',
+        'slot-booked': '#DC2626',
+        'on-slot-booked': '#FFFFFF',
+        'slot-booked-bg': '#FEE2E2',
+        'on-slot-booked-bg': '#7F1D1D',
+        'slot-unavailable': '#6B7280',
+        'on-slot-unavailable': '#FFFFFF',
+        'slot-unavailable-bg': '#F3F4F6',
+        'on-slot-unavailable-bg': '#374151',
+        'slot-selected': '#2563EB',
+        'on-slot-selected': '#FFFFFF',
+        'slot-selected-bg': '#DBEAFE',
+        'on-slot-selected-bg': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant p-4 justify-between">
+      <div class="flex flex-col gap-6">
+        <a href="../welcome-landing/WelcomeLanding.html" class="flex items-center gap-2.5 px-2 pt-1">
+          <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">stadium</span>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Thiruvegappura</span>
+            <span class="block font-label text-label-sm text-primary" data-design-text-token="label-sm">Ground Booking</span>
+          </div>
+        </a>
+
+        <nav class="flex flex-col gap-1" aria-label="Sidebar navigation">
+          <a href="../user-dashboard/UserDashboard.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="../select-date-slots/SelectDateSlots.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">calendar_add_on</span>
+            <span data-design-text-token="label-md">Book a Slot</span>
+          </a>
+          <a href="../my-bookings/MyBookings.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-md">My Bookings</span>
+          </a>
+          <a href="../my-bookings/MyBookings.html#history" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">history</span>
+            <span data-design-text-token="label-md">Booking History</span>
+          </a>
+          <a href="../user-profile/UserProfile.html" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-md bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-md">AM</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Arun Menon</p>
+            <p class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+91 98470 54321</p>
+          </div>
+        </div>
+        <a href="../user-login/UserLogin.html" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-md text-error hover:bg-error-container font-label text-label-md">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="lg:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-4 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">person</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">User Profile</span>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 lg:pb-8 flex flex-col gap-6">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">User Profile</h1>
+
+        <!-- Identity Block -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex items-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-headline-sm shrink-0">AM</div>
+          <div class="min-w-0">
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Arun Menon</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Thiruvegappura Panchayat Resident</p>
+          </div>
+        </section>
+
+        <!-- Profile Details -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Account Details</h2>
+            <button type="button" onclick="toggleEditProfile()" class="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-md">Edit Profile</span>
+            </button>
+          </div>
+
+          <dl class="divide-y divide-outline-variant border-t border-outline-variant">
+            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Full Name</dt>
+              <dd class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Arun Menon</dd>
+            </div>
+            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Mobile Number</dt>
+              <dd class="font-body text-body-lg text-on-surface tabular-nums" data-design-text-token="body-lg">+91 98470 54321</dd>
+            </div>
+            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Email Address</dt>
+              <dd class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">arun.menon@gmail.com</dd>
+            </div>
+          </dl>
+
+          <!-- Inline Edit Profile Form (hidden until toggled) -->
+          <form id="edit-profile-form" hidden class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Full Name</span>
+              <input type="text" value="Arun Menon" class="min-h-[48px] px-4 rounded-md border border-outline-variant bg-surface-container-lowest text-body-lg">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Email Address</span>
+              <input type="email" value="arun.menon@gmail.com" class="min-h-[48px] px-4 rounded-md border border-outline-variant bg-surface-container-lowest text-body-lg">
+            </label>
+            <div class="flex justify-end gap-2 pt-1">
+              <button type="button" onclick="toggleEditProfile()" class="min-h-[44px] px-4 rounded-full border border-outline-variant font-label text-label-md">Cancel</button>
+              <button type="button" onclick="toggleEditProfile()" class="min-h-[44px] px-5 rounded-full bg-primary text-on-primary font-label text-label-md">Save Changes</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Security & Logout -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-4">
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Security &amp; Session</h2>
+
+          <button type="button" onclick="togglePasswordBox()" class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-between hover:bg-surface-container-high">
+            <span class="flex items-center gap-3 font-label text-label-lg text-on-surface">
+              <span class="material-symbols-outlined text-primary text-xl" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-lg">Change Password</span>
+            </span>
+            <span class="material-symbols-outlined text-on-surface-variant text-xl" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <form id="change-pass-form" hidden class="p-4 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+            <input type="password" placeholder="Current password" class="min-h-[48px] px-4 rounded-md border border-outline-variant bg-surface-container-lowest text-body-md">
+            <input type="password" placeholder="New password" class="min-h-[48px] px-4 rounded-md border border-outline-variant bg-surface-container-lowest text-body-md">
+            <div class="flex justify-end">
+              <button type="button" onclick="togglePasswordBox()" class="min-h-[44px] px-5 rounded-full bg-primary text-on-primary font-label text-label-md">Update Password</button>
+            </div>
+          </form>
+
+          <div class="pt-2 border-t border-outline-variant">
+            <a href="../user-login/UserLogin.html" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-error-container text-on-error-container font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">logout</span>
+              <span data-design-text-token="label-lg">Logout</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant grid grid-cols-4 h-16" aria-label="Bottom navigation">
+      <a href="../user-dashboard/UserDashboard.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+      </a>
+      <a href="../select-date-slots/SelectDateSlots.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">calendar_add_on</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Book Slot</span>
+      </a>
+      <a href="../my-bookings/MyBookings.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">event_note</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">My Bookings</span>
+      </a>
+      <a href="../user-profile/UserProfile.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function toggleEditProfile() {
+      var f = document.getElementById('edit-profile-form');
+      f.hidden = !f.hidden;
+    }
+    function togglePasswordBox() {
+      var f = document.getElementById('change-pass-form');
+      f.hidden = !f.hidden;
+    }
+  </script>
+
+
+</body></html>

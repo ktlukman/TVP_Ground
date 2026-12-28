@@ -2,9 +2,14 @@ import type { Session } from '@supabase/supabase-js';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import {
+  changeAccountPassword,
   fetchProfile,
   profileFromUser,
   signOut as signOutUser,
+  updateUserProfile,
+  type AccountActionResult,
+  type ProfileUpdateResult,
+  type UpdateProfileInput,
   type UserProfile,
 } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
@@ -13,6 +18,11 @@ type AuthContextValue = {
   session: Session | null;
   profile: UserProfile | null;
   isInitializing: boolean;
+  updateProfile: (input: UpdateProfileInput) => Promise<ProfileUpdateResult>;
+  changePassword: (input: {
+    currentPassword: string;
+    newPassword: string;
+  }) => Promise<AccountActionResult>;
   signOut: () => Promise<void>;
 };
 
@@ -37,7 +47,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
-      setProfile(nextSession?.user ? profileFromUser(nextSession.user) : null);
+      setProfile((current) => {
+        if (!nextSession?.user) {
+          return null;
+        }
+        // Keep the database-backed profile across token refreshes/updates for the
+        // same user instead of reverting to potentially stale auth metadata.
+        if (current && current.id === nextSession.user.id) {
+          return current;
+        }
+        return profileFromUser(nextSession.user);
+      });
       setIsInitializing(false);
     });
 
@@ -72,6 +92,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session,
       profile,
       isInitializing,
+      updateProfile: async (input) => {
+        const userId = session?.user.id;
+        if (!userId) {
+          return { ok: false, message: 'Please log in to update your profile.' };
+        }
+
+        const result = await updateUserProfile(userId, input);
+        if (result.ok) {
+          setProfile(result.profile);
+        }
+        return result;
+      },
+      changePassword: (input) => changeAccountPassword(input),
       signOut: async () => {
         await signOutUser();
         setSession(null);

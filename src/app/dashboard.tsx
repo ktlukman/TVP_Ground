@@ -21,11 +21,10 @@ import {
 import { useAuth } from '@/providers/auth-provider';
 
 const SECTION_TITLES: Record<
-  Exclude<DashboardSection, 'dashboard' | 'book' | 'bookings'>,
+  Exclude<DashboardSection, 'dashboard' | 'book' | 'bookings' | 'profile'>,
   string
 > = {
   history: 'Booking History',
-  profile: 'Profile',
 };
 
 export default function DashboardScreen() {
@@ -86,6 +85,11 @@ function AuthenticatedDashboard() {
 
     if (section === 'bookings') {
       router.push('/my-bookings');
+      return;
+    }
+
+    if (section === 'profile') {
+      router.push('/user-profile');
       return;
     }
 

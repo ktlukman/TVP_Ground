@@ -15,11 +15,10 @@ import { cancelBooking, type Booking } from '@/lib/bookings';
 import { useAuth } from '@/providers/auth-provider';
 
 const SECTION_TITLES: Record<
-  Exclude<DashboardSection, 'dashboard' | 'book' | 'bookings'>,
+  Exclude<DashboardSection, 'dashboard' | 'book' | 'bookings' | 'profile'>,
   string
 > = {
   history: 'Booking History',
-  profile: 'Profile',
 };
 
 export default function MyBookingsScreen() {
@@ -71,6 +70,11 @@ function AuthenticatedMyBookings() {
 
     if (section === 'book') {
       router.push('/select-date-slots');
+      return;
+    }
+
+    if (section === 'profile') {
+      router.push('/user-profile');
       return;
     }
 
