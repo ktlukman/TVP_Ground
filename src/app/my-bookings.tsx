@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { MyBookingsContent } from '@/components/booking/my-bookings-content';
 import { CancelBookingDialog } from '@/components/dashboard/cancel-booking-dialog';
@@ -13,13 +13,6 @@ import { useBreakpoints } from '@/hooks/use-breakpoints';
 import { useUserBookings } from '@/hooks/use-user-bookings';
 import { cancelBooking, type Booking } from '@/lib/bookings';
 import { useAuth } from '@/providers/auth-provider';
-
-const SECTION_TITLES: Record<
-  Exclude<DashboardSection, 'dashboard' | 'book' | 'bookings' | 'profile'>,
-  string
-> = {
-  history: 'Booking History',
-};
 
 export default function MyBookingsScreen() {
   const router = useRouter();
@@ -75,10 +68,7 @@ function AuthenticatedMyBookings() {
 
     if (section === 'profile') {
       router.push('/user-profile');
-      return;
     }
-
-    Alert.alert(SECTION_TITLES[section], 'This flow will be added in a future update.');
   };
 
   const handleBookSlotPress = () => {

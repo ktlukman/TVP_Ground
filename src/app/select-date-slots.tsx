@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { BookingSummaryBar } from '@/components/booking/booking-summary-bar';
 import { SelectDateSlotsContent } from '@/components/booking/select-date-slots-content';
@@ -13,13 +13,6 @@ import { useBreakpoints } from '@/hooks/use-breakpoints';
 import { useDayAvailability } from '@/hooks/use-day-availability';
 import { getTodayIstDate } from '@/lib/ground-availability';
 import { useAuth } from '@/providers/auth-provider';
-
-const SECTION_TITLES: Record<
-  Exclude<DashboardSection, 'dashboard' | 'book' | 'bookings' | 'profile'>,
-  string
-> = {
-  history: 'Booking History',
-};
 
 export default function SelectDateSlotsScreen() {
   const router = useRouter();
@@ -74,10 +67,6 @@ function AuthenticatedSelectDateSlots() {
       ? (slots.find((slot) => slot.startHour === selectedHour) ?? null)
       : null;
 
-  const showComingSoon = (title: string) => {
-    Alert.alert(title, 'This flow will be added in a future update.');
-  };
-
   const handleNavigate = (section: DashboardSection) => {
     if (section === 'book') {
       return;
@@ -95,10 +84,7 @@ function AuthenticatedSelectDateSlots() {
 
     if (section === 'profile') {
       router.push('/user-profile');
-      return;
     }
-
-    showComingSoon(SECTION_TITLES[section]);
   };
 
   const handleBackPress = () => {

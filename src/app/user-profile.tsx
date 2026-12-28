@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
-import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import {
   DashboardShell,
@@ -54,10 +54,7 @@ function AuthenticatedUserProfile() {
 
     if (section === 'bookings') {
       router.push('/my-bookings');
-      return;
     }
-
-    Alert.alert('Booking History', 'This flow will be added in a future update.');
   };
 
   const handleLogout = async () => {

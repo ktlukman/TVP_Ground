@@ -8,7 +8,7 @@ import { useBreakpoints } from '@/hooks/use-breakpoints';
 import type { UserProfile } from '@/lib/auth';
 import { formatMobileNumber, getDisplayName, getInitials } from '@/lib/profile';
 
-export type DashboardSection = 'dashboard' | 'book' | 'bookings' | 'history' | 'profile';
+export type DashboardSection = 'dashboard' | 'book' | 'bookings' | 'profile';
 
 type NavItem = {
   section: DashboardSection;
@@ -20,7 +20,6 @@ const NAV_ITEMS: readonly NavItem[] = [
   { section: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
   { section: 'book', label: 'Book a Slot', icon: 'calendarAddOn' },
   { section: 'bookings', label: 'My Bookings', icon: 'eventNote' },
-  { section: 'history', label: 'Booking History', icon: 'history' },
   { section: 'profile', label: 'Profile', icon: 'person' },
 ];
 

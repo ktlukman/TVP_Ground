@@ -20,13 +20,6 @@ import {
 } from '@/lib/ground-availability';
 import { useAuth } from '@/providers/auth-provider';
 
-const SECTION_TITLES: Record<
-  Exclude<DashboardSection, 'dashboard' | 'book' | 'bookings' | 'profile'>,
-  string
-> = {
-  history: 'Booking History',
-};
-
 export default function DashboardScreen() {
   const router = useRouter();
   const { session, isInitializing } = useAuth();
@@ -90,10 +83,7 @@ function AuthenticatedDashboard() {
 
     if (section === 'profile') {
       router.push('/user-profile');
-      return;
     }
-
-    showComingSoon(SECTION_TITLES[section]);
   };
 
   const handleLogout = async () => {
