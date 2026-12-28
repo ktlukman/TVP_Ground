@@ -58,7 +58,12 @@ export default function WelcomeLandingScreen() {
           onViewAllSlotsPress={handleBookSlotPress}
         />
         <AboutSection isSm={isSm} isMd={isMd} />
-        <Footer isSm={isSm} isMd={isMd} bottomInset={insets.bottom} />
+        <Footer
+          isSm={isSm}
+          isMd={isMd}
+          bottomInset={insets.bottom}
+          onAdminPress={() => router.push('/admin-login')}
+        />
       </ScrollView>
     </View>
   );

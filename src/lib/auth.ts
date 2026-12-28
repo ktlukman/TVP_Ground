@@ -32,6 +32,8 @@ type AuthFunctionResponse = {
     refresh_token: string;
   } | null;
   profile?: UserProfile | null;
+  admin?: { username?: string | null } | null;
+  configured?: boolean;
   error?: string;
   code?: string;
 };
@@ -67,7 +69,7 @@ async function getFunctionErrorMessage(error: unknown) {
   return 'Something went wrong. Please try again.';
 }
 
-async function invokeAuthAction(body: Record<string, unknown>) {
+export async function invokeAuthAction(body: Record<string, unknown>) {
   try {
     const { data, error } = await supabase.functions.invoke<AuthFunctionResponse>('auth', {
       body,
@@ -92,7 +94,7 @@ async function invokeAuthAction(body: Record<string, unknown>) {
   }
 }
 
-async function applySession(session: { access_token: string; refresh_token: string } | null) {
+export async function applySession(session: { access_token: string; refresh_token: string } | null) {
   if (!session) {
     return null;
   }

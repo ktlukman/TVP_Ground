@@ -8,6 +8,7 @@ export type PillTone =
   | 'unavailable'
   | 'selected'
   | 'upcoming'
+  | 'pending'
   | 'completed'
   | 'cancelled';
 
@@ -43,6 +44,11 @@ const TONES: Record<
     text: Colors.onSuccessContainer,
     dot: Colors.success,
   },
+  pending: {
+    background: Colors.warningContainer,
+    text: Colors.onWarningContainer,
+    dot: Colors.warning,
+  },
   completed: {
     background: Colors.surfaceContainer,
     text: Colors.onSurfaceVariant,
@@ -50,6 +56,7 @@ const TONES: Record<
   cancelled: {
     background: Colors.errorContainer,
     text: Colors.onErrorContainer,
+    dot: Colors.error,
   },
 };
 

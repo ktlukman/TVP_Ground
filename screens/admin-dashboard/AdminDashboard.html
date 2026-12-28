@@ -1,0 +1,633 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Thiruvegappura Panchayat Ground Booking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="145f9da741ee51c3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#052E16',
+        'secondary': '#166534',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E8F5E9',
+        'on-secondary-container': '#14532D',
+        'surface': '#F8FAF4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F6EE',
+        'surface-container': '#E9EFE4',
+        'surface-container-high': '#DFE7D9',
+        'on-surface': '#111813',
+        'on-surface-variant': '#404941',
+        'outline': '#6B756C',
+        'outline-variant': '#CBD5C9',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#052E16',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'slot-available': '#15803D',
+        'on-slot-available': '#FFFFFF',
+        'slot-available-bg': '#DCFCE7',
+        'on-slot-available-bg': '#052E16',
+        'slot-booked': '#DC2626',
+        'on-slot-booked': '#FFFFFF',
+        'slot-booked-bg': '#FEE2E2',
+        'on-slot-booked-bg': '#7F1D1D',
+        'slot-unavailable': '#6B7280',
+        'on-slot-unavailable': '#FFFFFF',
+        'slot-unavailable-bg': '#F3F4F6',
+        'on-slot-unavailable-bg': '#374151',
+        'slot-selected': '#2563EB',
+        'on-slot-selected': '#FFFFFF',
+        'slot-selected-bg': '#DBEAFE',
+        'on-slot-selected-bg': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant p-4 justify-between">
+      <div class="flex flex-col gap-6">
+        <a href="../welcome-landing/WelcomeLanding.html" class="flex items-center gap-2.5 px-2 pt-1">
+          <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">stadium</span>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Thiruvegappura</span>
+            <span class="block font-label text-label-sm text-primary" data-design-text-token="label-sm">Admin Portal</span>
+          </div>
+        </a>
+
+        <nav class="flex flex-col gap-1" aria-label="Admin sidebar navigation">
+          <a href="../admin-dashboard/AdminDashboard.html" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-md bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-md">Admin Dashboard</span>
+          </a>
+          <a href="#bookings-list" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-md">All Bookings</span>
+          </a>
+          <a href="../select-date-slots/SelectDateSlots.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md">Slot Availability</span>
+          </a>
+          <a href="../user-dashboard/UserDashboard.html" class="flex items-center gap-3 min-h-[48px] px-3.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Resident View</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-md shrink-0">PA</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Panchayat Admin</p>
+            <p class="font-body text-label-sm text-on-surface-variant truncate" data-design-text-token="label-sm">Ward 4 Office</p>
+          </div>
+        </div>
+        <a href="../user-login/UserLogin.html" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-md text-error hover:bg-error-container font-label text-label-md">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Mobile Top Bar -->
+      <header class="lg:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-4 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Admin Dashboard</span>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;mobile-menu&#39;).showModal()" aria-label="Open menu" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+        </button>
+      </header>
+
+      <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 lg:pb-10 flex flex-col gap-6">
+        <!-- Admin Header Banner -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Manage User Bookings</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">Thiruvegappura Panchayat Ground • Mon, 28 Dec 2026</p>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;maintenance-modal&#39;).showModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">build</span>
+            <span data-design-text-token="label-lg">Block Maintenance Slot</span>
+          </button>
+        </section>
+
+        <!-- Glanceable Admin Metrics -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch" aria-label="Booking metrics">
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Bookings</span>
+              <span id="stat-total" class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">6</span>
+              <span id="stat-breakdown" class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">3 confirmed • 2 pending</span>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">event_available</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Pending Approvals</span>
+              <span id="stat-pending" class="font-headline text-headline-lg text-warning tabular-nums" data-design-text-token="headline-lg">2</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Awaiting admin review</span>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">pending_actions</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-primary-container border border-outline-variant rounded-lg p-5 shadow-sm flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-primary-container" data-design-text-token="label-md">Open Slots Today</span>
+              <span class="font-headline text-headline-lg text-on-primary-container tabular-nums" data-design-text-token="headline-lg">10 / 18</span>
+              <span class="font-body text-label-sm text-on-primary-container" data-design-text-token="label-sm">6:00 AM – 12:00 AM</span>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">schedule</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Search & Status Filter Controls -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-on-surface-variant text-xl absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="booking-search" type="search" oninput="filterBookings()" placeholder="Search resident, phone, or ID (TGP-...)" aria-label="Search bookings" class="w-full min-h-[48px] pl-11 pr-4 rounded-md border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter bookings by status">
+            <button type="button" onclick="setStatusFilter(&#39;all&#39;, this)" class="filter-tab min-h-[40px] px-4 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">All (6)</span>
+            </button>
+            <button type="button" onclick="setStatusFilter(&#39;pending&#39;, this)" class="filter-tab min-h-[40px] px-4 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Pending (2)</span>
+            </button>
+            <button type="button" onclick="setStatusFilter(&#39;confirmed&#39;, this)" class="filter-tab min-h-[40px] px-4 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Confirmed (3)</span>
+            </button>
+            <button type="button" onclick="setStatusFilter(&#39;cancelled&#39;, this)" class="filter-tab min-h-[40px] px-4 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Cancelled (1)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Feedback Toast Banner -->
+        <div id="admin-toast" hidden class="bg-success-container text-on-success-container border border-success/30 rounded-lg px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">check_circle</span>
+            <span id="admin-toast-text" class="font-label text-label-md" data-design-text-token="label-md">Booking updated.</span>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;admin-toast&#39;).hidden = true" aria-label="Dismiss notification" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-lowest/40">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- User Bookings Management List -->
+        <section id="bookings-list" class="flex flex-col gap-3" aria-label="User bookings list">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Resident Bookings</h2>
+            <span id="visible-count" class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Showing 6 bookings</span>
+          </div>
+
+          <div id="bookings-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            <!-- Booking 1: Pending -->
+            <article class="booking-item h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4" data-status="pending" data-search="rahul nair +91 94471 22890 tgp-2026-1064">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">TGP-2026-1064</span>
+                    <h3 class="font-headline text-title-md text-on-surface mt-0.5" data-design-text-token="title-md">Rahul Nair</h3>
+                  </div>
+                  <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Pending</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-1">
+                  <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Mon, 28 Dec 2026 • 7:00 PM – 8:00 PM</p>
+                  <p class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+91 94471 22890 • Football (7s)</p>
+                </div>
+              </div>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-end gap-2">
+                <button type="button" onclick="openCancelModal(this)" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-error-container text-on-error-container font-label text-label-md hover:opacity-90">
+                  <span data-design-text-token="label-md">Cancel</span>
+                </button>
+                <button type="button" onclick="approveBooking(this)" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-secondary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-md">Approve</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Booking 2: Pending -->
+            <article class="booking-item h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4" data-status="pending" data-search="fathima k +91 98952 11403 tgp-2026-1063">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">TGP-2026-1063</span>
+                    <h3 class="font-headline text-title-md text-on-surface mt-0.5" data-design-text-token="title-md">Fathima K</h3>
+                  </div>
+                  <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Pending</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-1">
+                  <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Mon, 28 Dec 2026 • 11:00 PM – 12:00 AM</p>
+                  <p class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+91 98952 11403 • Cricket Practice</p>
+                </div>
+              </div>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-end gap-2">
+                <button type="button" onclick="openCancelModal(this)" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-error-container text-on-error-container font-label text-label-md hover:opacity-90">
+                  <span data-design-text-token="label-md">Cancel</span>
+                </button>
+                <button type="button" onclick="approveBooking(this)" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-secondary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-md">Approve</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Booking 3: Confirmed -->
+            <article class="booking-item h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4" data-status="confirmed" data-search="arun menon +91 98470 54321 tgp-2026-1058">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">TGP-2026-1058</span>
+                    <h3 class="font-headline text-title-md text-on-surface mt-0.5" data-design-text-token="title-md">Arun Menon</h3>
+                  </div>
+                  <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Confirmed</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-1">
+                  <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Mon, 28 Dec 2026 • 6:00 PM – 7:00 PM</p>
+                  <p class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+91 98470 54321 • Football (7s)</p>
+                </div>
+              </div>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-end gap-2">
+                <button type="button" onclick="openCancelModal(this)" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-error-container text-on-error-container font-label text-label-md hover:opacity-90">
+                  <span data-design-text-token="label-md">Cancel Booking</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Booking 4: Confirmed -->
+            <article class="booking-item h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4" data-status="confirmed" data-search="deepak varma +91 97450 66218 tgp-2026-1055">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">TGP-2026-1055</span>
+                    <h3 class="font-headline text-title-md text-on-surface mt-0.5" data-design-text-token="title-md">Deepak Varma</h3>
+                  </div>
+                  <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Confirmed</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-1">
+                  <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Mon, 28 Dec 2026 • 4:00 PM – 5:00 PM</p>
+                  <p class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+91 97450 66218 • Cricket Match</p>
+                </div>
+              </div>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-end gap-2">
+                <button type="button" onclick="openCancelModal(this)" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-error-container text-on-error-container font-label text-label-md hover:opacity-90">
+                  <span data-design-text-token="label-md">Cancel Booking</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Booking 5: Confirmed -->
+            <article class="booking-item h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4" data-status="confirmed" data-search="shafeek p +91 96331 44902 tgp-2026-1051">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">TGP-2026-1051</span>
+                    <h3 class="font-headline text-title-md text-on-surface mt-0.5" data-design-text-token="title-md">Shafeek P</h3>
+                  </div>
+                  <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Confirmed</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-1">
+                  <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Tue, 29 Dec 2026 • 6:00 AM – 7:00 AM</p>
+                  <p class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+91 96331 44902 • Football (7s)</p>
+                </div>
+              </div>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-end gap-2">
+                <button type="button" onclick="openCancelModal(this)" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-error-container text-on-error-container font-label text-label-md hover:opacity-90">
+                  <span data-design-text-token="label-md">Cancel Booking</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Booking 6: Cancelled -->
+            <article class="booking-item h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4" data-status="cancelled" data-search="meera krishnan +91 95620 88312 tgp-2026-1047">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">TGP-2026-1047</span>
+                    <h3 class="font-headline text-title-md text-on-surface mt-0.5" data-design-text-token="title-md">Meera Krishnan</h3>
+                  </div>
+                  <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                    <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">Cancelled</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-1">
+                  <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Mon, 28 Dec 2026 • 8:00 AM – 9:00 AM</p>
+                  <p class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+91 95620 88312 • Cricket Practice</p>
+                </div>
+              </div>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cancelled by resident</span>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Slot reopened automatically</span>
+              </footer>
+            </article>
+          </div>
+
+          <div id="empty-bookings" hidden class="bg-surface-container-lowest border border-outline-variant rounded-lg p-8 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-on-surface-variant text-3xl" aria-hidden="true">event_busy</span>
+            <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">No matching bookings</p>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Try clearing your search or switching status filters.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant grid grid-cols-4 h-16" aria-label="Bottom navigation">
+      <a href="../admin-dashboard/AdminDashboard.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">admin_panel_settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Admin</span>
+      </a>
+      <a href="#bookings-list" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">event_note</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Bookings</span>
+      </a>
+      <a href="../select-date-slots/SelectDateSlots.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">calendar_month</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Slots</span>
+      </a>
+      <a href="../user-dashboard/UserDashboard.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">User View</span>
+      </a>
+    </nav>
+
+    <!-- Mobile Hamburger Drawer -->
+    <dialog id="mobile-menu" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-5 shadow-lg w-80 max-w-[90vw] backdrop:bg-on-surface/50">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant mb-3">
+        <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Admin Menu</span>
+        <button type="button" onclick="document.getElementById(&#39;mobile-menu&#39;).close()" aria-label="Close menu" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md bg-primary-container text-on-primary-container font-label text-label-md">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">admin_panel_settings</span><span>Admin Dashboard</span>
+        </a>
+        <a href="#bookings-list" onclick="document.getElementById(&#39;mobile-menu&#39;).close()" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-md">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">event_note</span><span>All Bookings</span>
+        </a>
+        <a href="../select-date-slots/SelectDateSlots.html" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-md">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">calendar_month</span><span>Slot Availability</span>
+        </a>
+        <a href="../user-dashboard/UserDashboard.html" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-on-surface hover:bg-surface-container-low font-label text-label-md">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span><span>Resident View</span>
+        </a>
+        <a href="../user-login/UserLogin.html" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-error hover:bg-error-container font-label text-label-md mt-2">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">logout</span><span>Logout</span>
+        </a>
+      </nav>
+    </dialog>
+
+    <!-- Cancel User Booking Confirmation Modal -->
+    <dialog id="cancel-modal" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-6 shadow-lg w-96 max-w-[92vw] backdrop:bg-on-surface/50">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Cancel User Booking</h3>
+          <button type="button" onclick="document.getElementById(&#39;cancel-modal&#39;).close()" aria-label="Close dialog" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="cancel-modal-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">The resident will be notified and this slot will reopen for booking.</p>
+        <div class="flex flex-col gap-1.5">
+          <label for="cancel-reason" class="font-label text-label-md text-on-surface">Reason for cancellation</label>
+          <input id="cancel-reason" type="text" placeholder="e.g. Ground maintenance or heavy rain" class="min-h-[48px] px-3.5 rounded-md border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="document.getElementById(&#39;cancel-modal&#39;).close()" class="min-h-[44px] px-4 rounded-full bg-surface-container-low text-on-surface font-label text-label-md border border-outline-variant">Keep Booking</button>
+          <button type="button" onclick="confirmAdminCancel()" class="min-h-[44px] px-5 rounded-full bg-error text-on-error font-label text-label-md">Confirm Cancel</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Block Maintenance Slot Modal -->
+    <dialog id="maintenance-modal" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-6 shadow-lg w-96 max-w-[92vw] backdrop:bg-on-surface/50">
+      <form method="dialog" onsubmit="blockMaintenanceSlot(event)" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Block Maintenance Slot</h3>
+          <button type="button" onclick="document.getElementById(&#39;maintenance-modal&#39;).close()" aria-label="Close dialog" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="maint-slot" class="font-label text-label-md text-on-surface">Select 1-Hour Slot</label>
+          <select id="maint-slot" class="min-h-[48px] px-3.5 rounded-md border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+            <option>10:00 AM – 11:00 AM</option>
+            <option>11:00 AM – 12:00 PM</option>
+            <option>12:00 PM – 1:00 PM</option>
+            <option>11:00 PM – 12:00 AM</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="document.getElementById(&#39;maintenance-modal&#39;).close()" class="min-h-[44px] px-4 rounded-full bg-surface-container-low text-on-surface font-label text-label-md border border-outline-variant">Close</button>
+          <button type="submit" class="min-h-[44px] px-5 rounded-full bg-primary text-on-primary font-label text-label-md">Block Slot</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+
+  <script>
+    let currentFilter = 'all';
+    let targetCancelCard = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('admin-toast');
+      document.getElementById('admin-toast-text').textContent = msg;
+      toast.hidden = false;
+    }
+
+    function setStatusFilter(status, btn) {
+      currentFilter = status;
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.className = 'filter-tab min-h-[40px] px-4 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change';
+      });
+      btn.className = 'filter-tab min-h-[40px] px-4 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+      filterBookings();
+    }
+
+    function filterBookings() {
+      const query = document.getElementById('booking-search').value.trim().toLowerCase();
+      const items = document.querySelectorAll('.booking-item');
+      let shown = 0;
+
+      items.forEach(item => {
+        const matchesStatus = currentFilter === 'all' || item.dataset.status === currentFilter;
+        const matchesQuery = !query || item.dataset.search.includes(query);
+        const visible = matchesStatus && matchesQuery;
+        item.hidden = !visible;
+        if (visible) shown++;
+      });
+
+      document.getElementById('visible-count').textContent = 'Showing ' + shown + ' booking' + (shown === 1 ? '' : 's');
+      document.getElementById('empty-bookings').hidden = shown > 0;
+    }
+
+    function updateMetrics() {
+      const items = document.querySelectorAll('.booking-item');
+      let confirmed = 0;
+      let pending = 0;
+      items.forEach(item => {
+        if (item.dataset.status === 'confirmed') confirmed++;
+        if (item.dataset.status === 'pending') pending++;
+      });
+      document.getElementById('stat-pending').textContent = String(pending);
+      document.getElementById('stat-breakdown').textContent = confirmed + ' confirmed • ' + pending + ' pending';
+    }
+
+    function approveBooking(btn) {
+      const card = btn.closest('.booking-item');
+      card.dataset.status = 'confirmed';
+      const badge = card.querySelector('.status-badge');
+      badge.className = 'status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+      badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span data-design-text-token="label-sm">Confirmed</span>';
+      card.querySelector('footer').innerHTML = '<button type="button" onclick="openCancelModal(this)" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-error-container text-on-error-container font-label text-label-md hover:opacity-90"><span data-design-text-token="label-md">Cancel Booking</span></button>';
+      updateMetrics();
+      filterBookings();
+      showToast('Booking approved and confirmed.');
+    }
+
+    function openCancelModal(btn) {
+      targetCancelCard = btn.closest('.booking-item');
+      const name = targetCancelCard.querySelector('h3').textContent;
+      document.getElementById('cancel-modal-desc').textContent = 'Cancel booking for ' + name + '? The slot will reopen for other residents.';
+      document.getElementById('cancel-reason').value = '';
+      document.getElementById('cancel-modal').showModal();
+    }
+
+    function confirmAdminCancel() {
+      if (!targetCancelCard) return;
+      targetCancelCard.dataset.status = 'cancelled';
+      const badge = targetCancelCard.querySelector('.status-badge');
+      badge.className = 'status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm';
+      badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span><span data-design-text-token="label-sm">Cancelled</span>';
+      targetCancelCard.querySelector('footer').innerHTML = '<span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cancelled by admin</span><span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Slot reopened automatically</span>';
+      document.getElementById('cancel-modal').close();
+      updateMetrics();
+      filterBookings();
+      showToast('Booking cancelled and slot reopened.');
+    }
+
+    function blockMaintenanceSlot(e) {
+      e.preventDefault();
+      const slot = document.getElementById('maint-slot').value;
+      document.getElementById('maintenance-modal').close();
+      showToast('Blocked ' + slot + ' for ground maintenance.');
+    }
+  </script>
+
+
+</body></html>

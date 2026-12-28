@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppIcon } from '@/components/ui/app-icon';
 import { Colors, Layout, Typography } from '@/constants/theme';
@@ -7,9 +7,10 @@ type FooterProps = {
   isSm: boolean;
   isMd: boolean;
   bottomInset: number;
+  onAdminPress?: () => void;
 };
 
-export function Footer({ isSm, isMd, bottomInset }: FooterProps) {
+export function Footer({ isSm, isMd, bottomInset, onAdminPress }: FooterProps) {
   return (
     <View style={styles.shell}>
       <View
@@ -43,6 +44,22 @@ export function Footer({ isSm, isMd, bottomInset }: FooterProps) {
           <Text style={styles.copyright}>
             © 2026 Thiruvegappura Panchayat. All rights reserved.
           </Text>
+          {onAdminPress ? (
+            <Pressable
+              accessibilityRole="link"
+              onPress={onAdminPress}
+              style={({ pressed }) => [
+                styles.adminLink,
+                pressed && styles.adminLinkPressed,
+              ]}>
+              <AppIcon
+                name="adminPanelSettings"
+                size={16}
+                color={Colors.onPrimary}
+              />
+              <Text style={styles.adminLinkLabel}>Admin Portal Login</Text>
+            </Pressable>
+          ) : null}
         </View>
       </View>
     </View>
@@ -92,5 +109,20 @@ const styles = StyleSheet.create({
     ...Typography.labelSm,
     color: Colors.onPrimary,
     opacity: 0.8,
+  },
+  adminLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 6,
+    marginTop: 4,
+    paddingVertical: 2,
+  },
+  adminLinkPressed: {
+    opacity: 0.7,
+  },
+  adminLinkLabel: {
+    ...Typography.labelMd,
+    color: Colors.onPrimary,
   },
 });

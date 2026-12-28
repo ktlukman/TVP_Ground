@@ -9,6 +9,7 @@ import { AuthScreen } from '@/components/auth/auth-screen';
 import { AuthSubmitButton } from '@/components/auth/auth-submit-button';
 import { Checkbox } from '@/components/auth/checkbox';
 import { FormField } from '@/components/auth/form-field';
+import { AppIcon } from '@/components/ui/app-icon';
 import { Colors, Typography } from '@/constants/theme';
 import { loginAccount } from '@/lib/auth';
 
@@ -124,11 +125,26 @@ export default function LoginScreen() {
         <AuthSubmitButton label="Login" loading={submitting} onPress={handleLogin} />
       </View>
 
-      <AuthFooter
-        prompt="New to Thiruvegappura Ground?"
-        linkLabel="Create a new account"
-        onPress={() => router.replace('/register')}
-      />
+      <View style={styles.footerArea}>
+        <AuthFooter
+          prompt="New to Thiruvegappura Ground?"
+          linkLabel="Create a new account"
+          onPress={() => router.replace('/register')}
+        />
+
+        <Pressable
+          accessibilityRole="link"
+          disabled={submitting}
+          hitSlop={8}
+          onPress={() => router.push('/admin-login')}
+          style={({ pressed }) => [
+            styles.adminLink,
+            pressed && styles.adminLinkPressed,
+          ]}>
+          <AppIcon name="adminPanelSettings" size={16} color={Colors.primary} />
+          <Text style={styles.adminLinkLabel}>Admin Portal Login</Text>
+        </Pressable>
+      </View>
     </AuthScreen>
   );
 }
@@ -136,6 +152,24 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   form: {
     gap: 16,
+  },
+  footerArea: {
+    gap: 16,
+  },
+  adminLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    gap: 6,
+    paddingVertical: 4,
+  },
+  adminLinkPressed: {
+    opacity: 0.7,
+  },
+  adminLinkLabel: {
+    ...Typography.labelMd,
+    color: Colors.primary,
   },
   optionsRow: {
     flexDirection: 'row',

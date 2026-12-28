@@ -9,6 +9,7 @@ type AvailabilityState =
 
 type UseTodayAvailabilityResult = AvailabilityState & {
   retry: () => void;
+  refresh: () => void;
 };
 
 const LOADING_STATE: AvailabilityState = { status: 'loading', data: null, message: null };
@@ -46,5 +47,9 @@ export function useTodayAvailability(): UseTodayAvailabilityResult {
     setRequestId((current) => current + 1);
   }, []);
 
-  return { ...state, retry };
+  const refresh = useCallback(() => {
+    setRequestId((current) => current + 1);
+  }, []);
+
+  return { ...state, retry, refresh };
 }

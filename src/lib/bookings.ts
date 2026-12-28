@@ -60,7 +60,7 @@ function parseIsoDate(isoDate: string) {
   return { year, month, day };
 }
 
-function getSlotStartDate(slotDate: string, startHour: number) {
+export function getSlotStartDate(slotDate: string, startHour: number) {
   const parts = parseIsoDate(slotDate);
   if (!parts) {
     return null;
@@ -312,7 +312,11 @@ export async function createGroundBooking(
 export async function cancelBooking(bookingId: string): Promise<CancelBookingResult> {
   const { data, error } = await supabase
     .from('bookings')
-    .update({ status: 'cancelled', cancelled_at: new Date().toISOString() })
+    .update({
+      status: 'cancelled',
+      cancelled_at: new Date().toISOString(),
+      cancelled_by: 'resident',
+    })
     .eq('id', bookingId)
     .eq('status', 'upcoming')
     .select('id');
