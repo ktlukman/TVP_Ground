@@ -82,19 +82,21 @@ function AdminCancelBookingDialogContent({
 
           <View style={styles.field}>
             <Text style={styles.label}>Reason for cancellation</Text>
-            <TextInput
-              accessibilityLabel="Reason for cancellation"
-              value={reason}
-              onChangeText={setReason}
-              placeholder="e.g. Ground maintenance or heavy rain"
-              placeholderTextColor={Colors.outline}
-              selectionColor={Colors.primary}
-              maxLength={300}
-              editable={!isSubmitting}
-              onFocus={() => setFocused(true)}
-              onBlur={() => setFocused(false)}
-              style={[styles.input, focused && styles.inputFocused]}
-            />
+            <View style={[styles.inputWrap, focused && styles.inputWrapFocused]}>
+              <TextInput
+                accessibilityLabel="Reason for cancellation"
+                value={reason}
+                onChangeText={setReason}
+                placeholder="e.g. Ground maintenance or heavy rain"
+                placeholderTextColor={Colors.outline}
+                selectionColor={Colors.primary}
+                maxLength={300}
+                editable={!isSubmitting}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setFocused(false)}
+                style={styles.input}
+              />
+            </View>
           </View>
 
           {errorMessage ? (
@@ -203,20 +205,25 @@ const styles = StyleSheet.create({
     ...Typography.labelMd,
     color: Colors.onSurface,
   },
-  input: {
+  inputWrap: {
+    justifyContent: 'center',
     minHeight: 48,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
     borderRadius: Radius.md,
     borderWidth: 1,
     borderColor: Colors.outline,
     backgroundColor: Colors.surfaceContainerLowest,
+  },
+  inputWrapFocused: {
+    borderColor: Colors.primary,
+    boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)',
+  },
+  input: {
+    width: '100%',
+    minHeight: 46,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
     ...Typography.bodyMd,
     color: Colors.onSurface,
-  },
-  inputFocused: {
-    borderColor: Colors.primary,
-    boxShadow: '0 0 0 2px rgba(20 83 45, 0.2)',
   },
   errorText: {
     ...Typography.labelMd,

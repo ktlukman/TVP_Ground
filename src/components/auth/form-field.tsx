@@ -37,7 +37,7 @@ export function FormField({
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
 
-      <View style={styles.inputRow}>
+      <View style={[styles.inputRow, focused && styles.inputRowFocused]}>
         <View pointerEvents="none" style={styles.leadingIcon}>
           <AppIcon name={icon} size={20} color={Colors.onSurfaceVariant} />
         </View>
@@ -56,11 +56,7 @@ export function FormField({
             setFocused(false);
             onBlur?.(event);
           }}
-          style={[
-            styles.input,
-            togglePassword && styles.inputWithToggle,
-            focused && styles.inputFocused,
-          ]}
+          style={[styles.input, togglePassword && styles.inputWithToggle]}
         />
 
         {togglePassword ? (
@@ -95,6 +91,15 @@ const styles = StyleSheet.create({
   inputRow: {
     position: 'relative',
     justifyContent: 'center',
+    minHeight: 48,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: Colors.outlineVariant,
+    backgroundColor: Colors.surfaceContainerLowest,
+  },
+  inputRowFocused: {
+    borderColor: Colors.primary,
+    boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)',
   },
   leadingIcon: {
     position: 'absolute',
@@ -107,23 +112,16 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   input: {
-    minHeight: 48,
+    width: '100%',
+    minHeight: 46,
     paddingLeft: 44,
     paddingRight: 16,
     paddingVertical: 10,
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: Colors.outlineVariant,
-    backgroundColor: Colors.surfaceContainerLowest,
     ...Typography.bodyLg,
     color: Colors.onSurface,
   },
   inputWithToggle: {
     paddingRight: 48,
-  },
-  inputFocused: {
-    borderColor: Colors.primary,
-    boxShadow: '0 0 0 2px rgba(20, 83, 45, 0.2)',
   },
   toggleButton: {
     position: 'absolute',
