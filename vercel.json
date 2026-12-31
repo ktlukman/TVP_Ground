@@ -1,13 +1,16 @@
 {
-  "buildCommand": "npx expo export --platform web",
-  "outputDirectory": "dist",
-  "devCommand": "npx expo start",
-  "cleanUrls": true,
+  "buildCommand": "expo export -p web",
+  "outputDirectory": "dist/client",
   "framework": null,
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "dist/server/**"
+    }
+  },
   "rewrites": [
     {
-      "source": "/:path*",
-      "destination": "/"
+      "source": "/(.*)",
+      "destination": "/api/index"
     }
   ]
 }
